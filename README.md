@@ -6,17 +6,21 @@
 
 ## 1. 快速开始
 
+两步就能跑完全部用例，不需要环境变量、数据库实例、Node 或微信开发者工具：
+
 ```bash
-python -m venv .venv && .venv\Scripts\activate   # Windows
 pip install -r requirements.txt
-set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db   # 或用 PostgreSQL 连接串
-set BUTLER_PORT=8000                               # 可选，不设默认 8000
-python scripts/seed.py                             # 写入 10 条虚构知识条目与 3 名会员
-python scripts/serve.py                            # 默认监听本机回环地址的 8000 端口，可用 BUTLER_HOST / BUTLER_PORT 覆盖
-pytest -q                                          # 32 项用例
+pytest -q                    # 32 项用例，退出码 0
+python e2e/verify_acs.py     # 用仓库内既有证据现算 docs/checks/ac-states.log，退出码 0
 ```
 
-最小可跑路径只需要 `BUTLER_DATABASE_URL` 一个变量；`BUTLER_HOST` / `BUTLER_PORT` 不设也能起服务。
+需要手工打开接口看返回时，另开一个终端起常驻服务（与上面的 pytest 无耦合，用完 Ctrl+C）：
+
+```bash
+set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db   # 必须显式注入；生产改为 PostgreSQL 16 连接串
+python scripts/seed.py                                 # 从 data/kb_seed.json 写入 10 条虚构知识条目与 3 名会员
+python scripts/serve.py                                # 前台常驻，默认监听本机回环
+```
 
 配置只从环境变量读，仓库里没有任何密钥：
 

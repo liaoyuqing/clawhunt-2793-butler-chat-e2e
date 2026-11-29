@@ -1,4 +1,8 @@
-"""数据库会话。测试用内存库，生产由环境变量指向 PostgreSQL。"""
+"""数据库会话：一次性事务，正常提交、异常整体回滚。
+
+连接串只来自环境变量 BUTLER_DATABASE_URL，本模块不提供任何默认值。
+测试用内存库（夹具注入），端到端取证用文件型 SQLite，生产注入 PostgreSQL 16 连接串。
+"""
 from __future__ import annotations
 
 from contextlib import contextmanager

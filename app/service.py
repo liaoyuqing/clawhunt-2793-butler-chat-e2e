@@ -64,6 +64,13 @@ def open_session(session: Session, org_id: str, site_id: str, member_id: str, ch
 
 
 def _next_seq(session: Session, chat_session_id: str) -> int:
+    """分配会话内序号。
+
+    先对会话行加行锁（PostgreSQL 上即 SELECT ... FOR UPDATE，SQLite 方言自动忽略），
+    让同一会话的并发提问串行取号；表上的 uq_chat_message_session_seq 唯一约束做最后一道兜底，
+    真出现撞号会整体回滚，不会写出两条同号日志。
+    """
+    session.execute(select(ChatSession.id).where(ChatSession.id == chat_session_id).with_for_update())
     rows = session.scalars(select(ChatMessage.seq).where(ChatMessage.session_id == chat_session_id)).all()
     return (max(rows) + 1) if rows else 1
 
