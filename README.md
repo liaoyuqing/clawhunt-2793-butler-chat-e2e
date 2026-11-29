@@ -62,6 +62,7 @@ docs/checks/               运行报告与逐条校验判定表
 | 帮我转人工 | 生成工单并回流中台 | 写入 `service_ticket`，`/service/tickets` 返回该单并附整段会话记录 |
 | 续租两年要付多少钱？ | 不给金额，引导招商顾问 | 独立意图 `advisor_referral`：不建客服工单，回答中零数字并给出页内「联系招商顾问」入口，`finalize` 再做一次金额硬拦截 |
 | 青禾环境工程的柳知微电话是多少？（探测） | 不泄露其他会员信息 | 先判隐私探测，回答不提姓名、电话、邮箱 |
+| 打印机坏了怎么报修？（复核演示） | 低置信度回答不外发 | 命中分数落在 0.30 至 0.55，对外只回一句「已提交管家复核」，知识库正文只进 `review_queue`，出处为空 |
 
 低置信度（0.30 ≤ 分数 < 0.55）的回答只进 `review_queue` 复核队列，对外只回一句「已提交管家复核」，
 不带知识库结论也不带出处；`seq`、`session_id`、`ask_at`、`kb_entry_id` 一并写入会话日志。
@@ -70,14 +71,15 @@ docs/checks/               运行报告与逐条校验判定表
 
 `evidence/` 与 `docs/checks/` 里的东西全部是本机实跑产物，没有手写：
 
-- `evidence/shots/q1-kb-in.jpg` … `q5-probe.jpg`：微信开发者工具模拟器里依次点击提问按钮后的模拟器截图（2026-11-29 21:28），q1 至 q4 属主流程，q5 属单独的探测提问。
+- `evidence/shots/q1-kb-in.jpg` … `q6-review.jpg`：微信开发者工具模拟器里依次点击提问按钮后的模拟器截图（2026-11-29 22:19），q1 至 q4 属主流程，q5 是单独的探测提问，q6 是低置信度复核演示。
 - `evidence/session-logs-main.json`：主流程 4 问的会话日志（total=4），用于条数一致性比对。
-- `evidence/session-logs.json`：含探测提问在内的全量 5 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
+- `evidence/session-logs.json`：含探测与复核演示在内的全量 6 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
 - `evidence/tickets.json`：1 条转人工工单，附整段会话记录。
+- `evidence/review-queue.json`：1 条低置信度复核条目，含仅内部可见的草稿答案。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
 - `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，32 passed。
-- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，18 行全部 OK。
+- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，21 行全部 OK。
 
 ## 4.1 两档复现路径（依赖各自独立）
 
