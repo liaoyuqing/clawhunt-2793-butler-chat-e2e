@@ -3,6 +3,9 @@
 AC0 | pytest 用例数 | 33 | 33 | docs/checks/pytest-run.log | OK
 AC0 | pytest 通过数 | 33 | 33 | docs/checks/pytest-run.log | OK
 AC0 | pytest 退出码 | 0 | 0 | docs/checks/pytest-run.log | OK
+AC0 | 含模拟器驱动的全量用例数 | 35 | 35 | docs/checks/pytest-run-wx.log | OK
+AC0 | 含模拟器驱动的全量通过数 | 35 | 35 | docs/checks/pytest-run-wx.log | OK
+AC0 | 含模拟器驱动的全量失败数 | 0 | 0 | docs/checks/pytest-run-wx.log | OK
 AC1 | 四问意图序列 | answer,refusal,handoff,advisor_referral | answer,refusal,handoff,advisor_referral | evidence/session-logs-main.json | OK
 AC1 | 带出处的回答数 | 1 | 1 | evidence/session-logs-main.json | OK
 AC1 | 出处条目标题可读 | 1 | 1 | evidence/session-logs-main.json | OK
@@ -23,4 +26,4 @@ AC1 | 工单附带会话记录 | true | true | evidence/tickets.json | OK
 AC2 | 工单总数 | 2 | 2 | evidence/tickets.json | OK
 AC1 | 复核队列可读取 | true | true | evidence/review-queue.json | OK
 AC2 | 主流程页面消息数 | 4 | 4 | e2e/out/page-state.json | OK
-# 合计 23 行，MISMATCH 0 行
+# 合计 26 行，MISMATCH 0 行

@@ -36,6 +36,30 @@ def load_page():
     return data.get("result") or data
 
 
+WX_LOG = ROOT / "docs" / "checks" / "pytest-run-wx.log"
+
+
+def wx_totals() -> tuple[int, int, int]:
+    """读取开着 WX_E2E=1 那次全量运行的统计（含驱动模拟器的两条用例）。"""
+    if not WX_LOG.exists():
+        return (0, 0, 1)
+    # PowerShell 的 > 重定向在 5.1 下写 UTF-16LE，这里两种编码都试一次。
+    raw = WX_LOG.read_bytes()
+    for enc in ("utf-8-sig", "utf-16"):
+        try:
+            text = raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+        if "passed" in text or "failed" in text:
+            break
+    lines = [ln for ln in text.splitlines() if "passed" in ln or "failed" in ln]
+    tail = lines[-1] if lines else ""
+    passed = int(m.group(1)) if (m := re.search(r"(\d+) passed", tail)) else 0
+    failed = int(m.group(1)) if (m := re.search(r"(\d+) failed", tail)) else 0
+    skipped = int(m.group(1)) if (m := re.search(r"(\d+) skipped", tail)) else 0
+    return passed + failed + skipped, passed, failed
+
+
 def run_pytest() -> tuple[int, int, int]:
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-q"],
@@ -67,6 +91,11 @@ def main() -> int:
     add("AC0", "pytest 用例数", str(total), str(total), "docs/checks/pytest-run.log")
     add("AC0", "pytest 通过数", str(total), str(passed), "docs/checks/pytest-run.log")
     add("AC0", "pytest 退出码", "0", str(code), "docs/checks/pytest-run.log")
+
+    wx_total, wx_passed, wx_failed = wx_totals()
+    add("AC0", "含模拟器驱动的全量用例数", "35", str(wx_total), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量通过数", "35", str(wx_passed), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量失败数", "0", str(wx_failed), "docs/checks/pytest-run-wx.log")
 
     if main_logs is None:
         add("AC1", "主流程会话日志可读取", "true", "false", "evidence/session-logs-main.json")

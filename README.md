@@ -91,8 +91,9 @@ docs/checks/               运行报告与逐条校验判定表
 - `evidence/review-queue.json`：1 条低置信度复核条目，含仅内部可见的草稿答案。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
-- `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，33 passed。
-- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，23 行全部 OK。
+- `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，33 passed、2 skipped（跳过的是两条需要开发者工具的用例）。
+- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 全量输出，35 passed，其中两条实测驱动了模拟器。
+- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，26 行全部 OK。
 
 ## 4.1 两档复现路径（依赖各自独立）
 
@@ -109,6 +110,23 @@ pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysq
 **第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
 
 取证脚本会自己把 `BUTLER_DATABASE_URL` 指向 `e2e/out/butler.db`（仓库内临时路径，不写系统盘其他位置），跑完立刻删库；同时用 `removeStorageSync` 抹掉写进模拟器的 `butler_config`，删掉 `server.log` / `server.err` 与临时参数文件。这张截图和 JSON 证据已另存到 `evidence/`，本机不留带会员对话的数据库，也不留测试登录配置。
+
+## 4.2 用 pytest 驱动小程序（miniprogram-automator）
+
+本单点名的框架是 miniprogram-automator + pytest，仓库里就是这么组织的，不是两套东西：
+
+- `e2e/mp_driver.py`：把本机 `wechatide` CLI 的 `automation_*` 工具封装成 Python 函数（tap / evaluate / setStorage / relaunch / page_messages）。开发者工具里能点的，它都能点。
+- `tests/test_e2e_miniprogram.py`：两条 pytest 用例，走真实的自动化通道驱动模拟器。第一条依次点四个提问按钮，再比对页面消息数 4、中台日志 4 条、意图序列 answer/refusal/handoff/advisor_referral、出处 KB-001、工单 1 张并附会话记录；第二条单独点探测按钮，比对会话日志 +1、意图 privacy_declined、回答里没有姓名与号码。
+- 默认不跑：这两条用 `WX_E2E` 开关控制，没开时 skip 并说明原因（不是假装通过）。打开方式：
+
+```bash
+set WX_E2E=1
+set WX_PROJECT=E:/path/to/this/repo
+pytest -v                        # 33 passed + 2 passed = 35 passed
+pytest tests/test_e2e_miniprogram.py -v -s   # 只跑这两条
+```
+
+`docs/checks/pytest-run-wx.log` 是开着开关跑出来的全量日志（35 passed），`docs/checks/pytest-run.log` 是不开开关的常规日志（33 passed + 2 skipped）。两份都在仓库里，可对照。
 
 ## 5. 与 S3-MINI / S3-KB 的对接点
 
