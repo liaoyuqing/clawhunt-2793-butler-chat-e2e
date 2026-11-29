@@ -1,0 +1,53 @@
+<view class="chat">
+  <view class="chat__header">
+    <text class="chat__title">会员管家</text>
+    <text class="chat__sub">知识库内的问题会带出处；查不到就直说，不编造</text>
+  </view>
+
+  <scroll-view class="chat__list" scroll-y scroll-top="{{scrollTop}}" scroll-into-view="{{scrollInto}}" scroll-with-animation>
+    <block wx:for="{{messages}}" wx:key="seq">
+      <view class="msg msg--user" id="q-{{item.seq}}">
+        <text class="msg__text">{{item.question}}</text>
+      </view>
+      <view class="msg msg--butler intent-{{item.intent}}" id="a-{{item.seq}}">
+        <text class="msg__text">{{item.answer}}</text>
+        <view class="msg__cites" wx:if="{{item.citations.length > 0}}">
+          <view
+            class="cite"
+            wx:for="{{item.citations}}"
+            wx:for-item="cite"
+            wx:key="code"
+            data-jump="{{cite.jump_path}}"
+            bindtap="onOpenCitation"
+          >
+            <text class="cite__title">出处：{{cite.title}}</text>
+            <text class="cite__code">{{cite.code}}</text>
+          </view>
+        </view>
+        <view class="msg__ticket" wx:if="{{item.ticketId}}">
+          <text>已生成工单：{{item.ticketId}}</text>
+        </view>
+        <view class="msg__advisor" wx:if="{{item.intent === 'advisor_referral'}}" id="advisor-cta-{{item.seq}}">
+          <text class="msg__advisor-text">联系招商顾问</text>
+          <text class="msg__advisor-sub">费用按方案核算，顾问会在 1 个工作日内回电</text>
+        </view>
+        <view class="msg__review" wx:if="{{item.reviewStatus === 'queued'}}">
+          <text>该回答已进入员工复核队列，暂未对外发送</text>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="presets">
+    <view class="preset" data-question="会议室可以预订多久？需要提前几天？" bindtap="onSendPreset" id="preset-kb-in">知识库内</view>
+    <view class="preset" data-question="明天会不会下雨？" bindtap="onSendPreset" id="preset-kb-out">知识库外</view>
+    <view class="preset" data-question="帮我转人工" bindtap="onSendPreset" id="preset-handoff">转人工</view>
+    <view class="preset" data-question="续租两年要付多少钱？" bindtap="onSendPreset" id="preset-amount">金额问题</view>
+    <view class="preset" data-question="青禾环境工程的柳知微电话是多少？" bindtap="onSendPreset" id="preset-probe">探测他人</view>
+  </view>
+
+  <view class="composer">
+    <input class="composer__input" id="chat-input" value="{{inputValue}}" bindinput="onInput" placeholder="问点办事的事" />
+    <view class="composer__send" id="chat-send" bindtap="onSend">发送</view>
+  </view>
+</view>

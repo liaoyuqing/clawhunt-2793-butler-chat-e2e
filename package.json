@@ -1,0 +1,15 @@
+{
+  "name": "clawhunt-2793-butler-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员小程序管家会话：向管家提问、拒答与转人工回流的端到端用例（虚构数据）",
+  "license": "MIT",
+  "scripts": {
+    "test": "python -m pytest -q",
+    "serve": "python -m uvicorn app.main:app",
+    "seed": "python -m scripts.seed"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "0.13.0"
+  }
+}

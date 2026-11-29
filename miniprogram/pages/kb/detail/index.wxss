@@ -1,0 +1,4 @@
+.detail { padding: 32rpx; background: #ffffff; min-height: 100vh; }
+.detail__code { color: #888888; font-size: 26rpx; }
+.detail__title { font-size: 40rpx; font-weight: 600; margin: 16rpx 0 24rpx; }
+.detail__body { font-size: 30rpx; line-height: 1.7; color: #333333; }

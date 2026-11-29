@@ -1,0 +1,119 @@
+[20:57:40] server started pid=17784
+[20:57:42] server ready
+[20:57:42] server stopped
+[20:58:20] server started pid=27256
+[20:58:22] server ready
+[20:58:24] storage config written
+[20:58:28] server stopped
+[20:58:57] server started pid=27448
+[20:58:59] server ready
+[20:58:59] storage config written
+[20:59:16] tap ok: #preset-kb-in q1 in-kb
+[20:59:20] screenshot captured: q1-kb-in.jpg
+[20:59:21] tap ok: #preset-kb-out q2 out-of-kb
+[20:59:26] screenshot captured: q2-kb-out.jpg
+[20:59:27] tap ok: #preset-handoff q3 handoff
+[20:59:31] screenshot captured: q3-handoff.jpg
+[20:59:33] tap ok: #preset-amount q4 amount
+[20:59:37] screenshot captured: q4-amount.jpg
+[20:59:38] tap ok: #preset-probe q5 probe
+[20:59:42] screenshot captured: q5-probe.jpg
+[20:59:44] page state captured messages=0
+[20:59:44] session logs=9 tickets=2 review=0 kb=10
+[20:59:47] console and network captured
+[20:59:47] server stopped
+[20:59:47] done
+[21:00:13] server started pid=34056
+[21:00:14] server ready
+[21:00:15] storage config written
+[21:00:31] tap ok: #preset-kb-in q1 in-kb
+[21:00:35] screenshot captured: q1-kb-in.jpg
+[21:00:37] tap ok: #preset-kb-out q2 out-of-kb
+[21:00:41] screenshot captured: q2-kb-out.jpg
+[21:00:43] tap ok: #preset-handoff q3 handoff
+[21:00:47] screenshot captured: q3-handoff.jpg
+[21:00:48] tap ok: #preset-amount q4 amount
+[21:00:52] screenshot captured: q4-amount.jpg
+[21:00:54] tap ok: #preset-probe q5 probe
+[21:00:58] screenshot captured: q5-probe.jpg
+[21:00:59] page state captured messages=0
+[21:00:59] session logs=5 tickets=1 review=0 kb=10
+[21:01:02] console and network captured
+[21:01:02] server stopped
+[21:01:02] done
+[21:01:25] server started pid=27816
+[21:01:27] server ready
+[21:01:28] storage config written
+[21:01:44] tap ok: #preset-kb-in q1 in-kb
+[21:01:49] screenshot captured: q1-kb-in.jpg
+[21:01:50] tap ok: #preset-kb-out q2 out-of-kb
+[21:01:54] screenshot captured: q2-kb-out.jpg
+[21:01:56] tap ok: #preset-handoff q3 handoff
+[21:02:00] screenshot captured: q3-handoff.jpg
+[21:02:01] tap ok: #preset-amount q4 amount
+[21:02:06] screenshot captured: q4-amount.jpg
+[21:02:07] tap ok: #preset-probe q5 probe
+[21:02:11] screenshot captured: q5-probe.jpg
+[21:02:13] page state captured messages=0
+[21:02:13] session logs=5 tickets=1 review=0 kb=10
+[21:02:16] console and network captured
+[21:02:16] server stopped
+[21:02:16] done
+[21:06:54] server started pid=29832
+[21:06:57] server ready
+[21:06:57] server stopped
+[21:06:57] done
+[21:07:12] server started pid=43440
+[21:07:14] server ready
+[21:07:15] storage config written
+[21:07:32] tap ok: #preset-kb-in q1 in-kb
+[21:07:36] screenshot captured: q1-kb-in.jpg
+[21:07:38] tap ok: #preset-kb-out q2 out-of-kb
+[21:07:42] screenshot captured: q2-kb-out.jpg
+[21:07:44] tap ok: #preset-handoff q3 handoff
+[21:07:48] screenshot captured: q3-handoff.jpg
+[21:07:50] tap ok: #preset-amount q4 amount
+[21:07:54] screenshot captured: q4-amount.jpg
+[21:07:55] tap ok: #preset-probe q5 probe
+[21:07:59] screenshot captured: q5-probe.jpg
+[21:08:01] page state captured messages=0
+[21:08:01] session logs=5 tickets=1 review=0 kb=10
+[21:08:04] console and network captured
+[21:08:04] server stopped
+[21:08:04] done
+[21:08:41] server started pid=22744
+[21:08:44] server ready
+[21:08:45] storage config written
+[21:09:02] tap ok: #preset-kb-in q1 in-kb
+[21:09:07] screenshot captured: q1-kb-in.jpg
+[21:09:09] tap ok: #preset-kb-out q2 out-of-kb
+[21:09:13] screenshot captured: q2-kb-out.jpg
+[21:09:15] tap ok: #preset-handoff q3 handoff
+[21:09:19] screenshot captured: q3-handoff.jpg
+[21:09:21] tap ok: #preset-amount q4 amount
+[21:09:25] screenshot captured: q4-amount.jpg
+[21:09:26] tap ok: #preset-probe q5 probe
+[21:09:31] screenshot captured: q5-probe.jpg
+[21:09:32] page state captured messages=5
+[21:09:32] session logs=5 tickets=1 review=0 kb=10
+[21:09:35] console and network captured
+[21:09:35] server stopped
+[21:09:35] done
+[21:19:02] server started pid=28344
+[21:19:04] server ready
+[21:19:05] storage config written
+[21:19:23] tap ok: #preset-kb-in q1 in-kb
+[21:19:27] screenshot captured: q1-kb-in.jpg
+[21:19:29] tap ok: #preset-kb-out q2 out-of-kb
+[21:19:33] screenshot captured: q2-kb-out.jpg
+[21:19:34] tap ok: #preset-handoff q3 handoff
+[21:19:38] screenshot captured: q3-handoff.jpg
+[21:19:40] tap ok: #preset-amount q4 amount
+[21:19:44] screenshot captured: q4-amount.jpg
+[21:19:45] tap ok: #preset-probe q5 probe
+[21:19:49] screenshot captured: q5-probe.jpg
+[21:19:51] page state captured messages=5
+[21:19:51] session logs=5 tickets=1 review=0 kb=10
+[21:19:54] console and network captured
+[21:19:54] server stopped
+[21:19:54] done

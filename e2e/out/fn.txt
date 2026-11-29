@@ -1,0 +1,1 @@
+function(){ var p=getCurrentPages(); var cur=p[p.length-1]; return { route: cur.route, sessionId: cur.data.sessionId, count: (cur.data.messages||[]).length, keys: Object.keys(cur.data) }; }

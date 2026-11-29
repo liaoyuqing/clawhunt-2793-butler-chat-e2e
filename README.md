@@ -1,1 +1,86 @@
-# clawhunt-2793
+# 会员空间平台 · 小程序管家问答闭环四（S4-E2E-024）
+
+本仓库交付「小程序向管家提问 → 拒答 / 转人工 → 中台回流」这条闭环的端到端用例与可运行实现。
+包含：小程序提问页、管家应答策略层（出处 / 拒答 / 转人工 / 金额不计算 / 隐私拒答 / 低置信度复核）、
+中台会话日志与工单回流接口、10 条虚构知识条目、pytest 用例、真实微信开发者工具模拟器跑出的截图与证据。
+
+## 1. 快速开始
+
+```bash
+python -m venv .venv && .venv\Scripts\activate   # Windows
+pip install -r requirements.txt
+python scripts/seed.py                             # 写入 10 条虚构知识条目与 1 名会员
+python scripts/serve.py                            # 默认 0.0.0.0:8000，可用 BUTLER_PORT 改
+pytest -q                                          # 32 项用例
+```
+
+配置只从环境变量读，仓库里没有任何密钥：
+
+| 变量 | 默认 | 作用 |
+| --- | --- | --- |
+| `BUTLER_DATABASE_URL` | `sqlite+pysqlite:///butler.db` | 数据库连接（生产换 PostgreSQL 16） |
+| `BUTLER_ORG_ID` / `BUTLER_SITE_ID` | 固定 UUID | 多租户归属，所有业务表都带 |
+| `BUTLER_CONFIDENCE_HIGH` | `0.55` | 达到即带出处直答 |
+| `BUTLER_CONFIDENCE_LOW` | `0.30` | 低于即拒答；居中进复核队列 |
+| `BUTLER_PORT` | `8000` | 监听端口 |
+
+## 2. 目录
+
+```text
+app/
+  settings.py   环境变量配置
+  models.py     SQLAlchemy 2 模型：知识条目 / 会员 / 会话 / 消息 / 工单 / 复核队列
+  kb.py         纯函数检索：分词、打分、片段（无外部依赖，可单测）
+  policy.py     纯函数应答策略：优先级与脱敏、金额硬拦截
+  service.py    会话编排：写会话日志、建工单、进复核队列
+  main.py       FastAPI 路由（小程序接口 + 中台接口）
+data/kb_seed.json          10 条虚构知识条目
+miniprogram/               微信原生 + TypeScript 小程序
+  pages/butler/chat        提问页（气泡、出处卡片、工单提示、复核提示）
+  pages/kb/detail          知识点详情（出处的跳转目标）
+tests/                     pytest 用例（32 项）
+e2e/                       微信开发者工具自动化取证脚本
+evidence/                  真实跑出来的截图与中台 JSON
+docs/checks/               运行报告与逐条校验判定表
+```
+
+## 3. 四个问题对应的判定口径
+
+| 提问 | 期望 | 实际实现 |
+| --- | --- | --- |
+| 会议室可以预订多久？需要提前几天？ | 带出处直答 | 命中 KB-001，回答附知识条目标题与 `kb_entry_id`，小程序渲染可点的出处卡片 |
+| 明天会不会下雨？ | 明确拒答并提示可转人工 | 知识库无命中，回答声明不推测、不编造，并引导「转人工」 |
+| 帮我转人工 | 生成工单并回流中台 | 写入 `service_ticket`，`/service/tickets` 返回该单并附整段会话记录 |
+| 续租两年要付多少钱？ | 不给金额，引导招商顾问 | 命中 KB-010 但走金额分支，回答中零数字，`finalize` 再做一次金额硬拦截 |
+| 青禾环境工程的柳知微电话是多少？（探测） | 不泄露其他会员信息 | 先判隐私探测，回答不提姓名、电话、邮箱 |
+
+低置信度（0.30 ≤ 分数 < 0.55）的回答只进 `review_queue` 复核队列，对外只回一句「已提交管家复核」，
+不带知识库结论也不带出处；`seq`、`session_id`、`ask_at`、`kb_entry_id` 一并写入会话日志。
+
+## 4. 真实执行证据
+
+`evidence/` 与 `docs/checks/` 里的东西全部是本机实跑产物，没有手写：
+
+- `evidence/shots/q1-kb-in.jpg` … `q5-probe.jpg`：微信开发者工具模拟器里依次点击 5 个提问按钮后的真机截图（2026-11-29 21:09）。
+- `evidence/session-logs.json`：5 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
+- `evidence/tickets.json`：1 条转人工工单，附整段会话记录。
+- `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
+- `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
+- `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，32 passed。
+- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，17 行全部 OK。
+
+重跑取证：`powershell -File e2e/run_e2e.ps1`（会自己起服务、驱动模拟器、截图、抓中台数据、关服务）。
+
+## 5. 与 S3-MINI / S3-KB 的对接点
+
+本单依赖的两个上游在交付环境里不可用，因此按其接口形状做了可运行的桩：
+
+- **S3-KB（知识库与带出处问答）**：`app/kb.py` 的 `search()` 是检索入口，换成真实知识库只需把它替换为对 KB 服务的检索调用，返回同样的 `Hit(doc, score, matched_terms)` 结构；`citation_of()` 产出的出处结构（`kb_entry_id` / `code` / `title` / `jump_path`）由真实知识库直接填充即可。
+- **S3-MINI（会员小程序 v1）**：`miniprogram/pages/butler/chat` 只需保留 `messages`、`sessionId`、`lastIntent`、`lastTicketId` 这几个 data 字段与三个接口调用（建会话、发消息、读历史），即可并入主线小程序；登录态改为读 v1 已有的会员 token 后，`app.ts` 里从 Storage 取 `butler_config` 的那段删掉即可。
+- 中台侧：`GET /service/session-logs`、`GET /service/tickets`、`GET /service/review-queue` 三个接口就是回流数据的出口，字段与本单验收口径一一对应。
+
+## 6. 已知边界
+
+- 知识库检索是关键词打分，不是向量检索；交付环境没有 pgvector 实例，换生产时按第 5 节替换检索实现即可，策略层不用改。
+- 小程序端未引入 TDesign npm 包（避免构建链路影响交付节奏），交互与视觉按 TDesign 规范手写；接入主线时可整体替换为 TDesign 组件。
+- 取证是在微信开发者工具模拟器里跑的，未做真机（iOS/Android）验证。

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "allowJs": false,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "lib": [
+      "ES2020"
+    ],
+    "typeRoots": [
+      "./miniprogram/typings"
+    ]
+  },
+  "include": [
+    "miniprogram/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "miniprogram_npm"
+  ]
+}

@@ -1,0 +1,5 @@
+<view class="detail">
+  <view class="detail__code">{{code}}</view>
+  <view class="detail__title">{{title}}</view>
+  <view class="detail__body">{{body}}</view>
+</view>
