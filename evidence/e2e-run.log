@@ -240,3 +240,27 @@
 [22:30:13] server stopped
 [22:30:14] local test config and session db removed
 [22:30:14] done
+[22:37:24] server started pid=20384
+[22:37:27] server ready
+[22:37:28] storage config written
+[22:37:46] tap ok: #preset-kb-in q1 in-kb
+[22:37:51] screenshot captured: q1-kb-in.jpg
+[22:37:53] tap ok: #preset-kb-out q2 out-of-kb
+[22:37:57] screenshot captured: q2-kb-out.jpg
+[22:37:59] tap ok: #preset-handoff q3 handoff
+[22:38:04] screenshot captured: q3-handoff.jpg
+[22:38:06] tap ok: #preset-amount q4 amount
+[22:38:10] screenshot captured: q4-amount.jpg
+[22:38:12] main flow page state messages=4
+[22:38:12] main flow session logs=4
+[22:38:14] tap ok: #preset-probe q5 probe
+[22:38:19] screenshot captured: q5-probe.jpg
+[22:38:20] tap ok: #preset-review q6 review
+[22:38:25] screenshot captured: q6-review.jpg
+[22:38:27] tap ok: #preset-handoff q7 handoff after amount
+[22:38:31] screenshot captured: q7-amount-handoff.jpg
+[22:38:32] session logs=7 tickets=2 review=1 kb=10
+[22:38:35] console and network captured
+[22:38:35] server stopped
+[22:38:36] local test config and session db removed
+[22:38:36] done

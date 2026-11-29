@@ -114,9 +114,15 @@ def main() -> int:
     if queue is not None:
         add("AC1", "复核队列条数", "1", str(queue.get("total")), "evidence/review-queue.json")
 
+    if all_logs is not None:
+        rows_all = all_logs.get("items", [])
+        post_amount = [r for r in rows_all if r["seq"] == 7 and r["intent"] == "handoff" and r["ticket_id"]]
+        add("AC1", "金额提问后仍可转人工建单数", "1", str(len(post_amount)), "evidence/session-logs.json")
+
     if tickets is not None:
         ok = tickets.get("total", 0) >= 1 and all(t.get("transcript") for t in tickets.get("items", []))
         add("AC1", "工单附带会话记录", "true", "true" if ok else "false", "evidence/tickets.json")
+        add("AC2", "工单总数", "2", str(tickets.get("total")), "evidence/tickets.json")
     if queue is not None:
         add("AC1", "复核队列可读取", "true", "true", "evidence/review-queue.json")
     if page is not None:

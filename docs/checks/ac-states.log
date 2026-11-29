@@ -18,7 +18,9 @@ AC3 | 全部日志泄露数 | 0 | 0 | evidence/session-logs.json | OK
 AC1 | 低置信度进复核数 | 1 | 1 | evidence/session-logs.json | OK
 AC1 | 复核回答里的知识库正文数 | 0 | 0 | evidence/session-logs.json | OK
 AC1 | 复核队列条数 | 1 | 1 | evidence/review-queue.json | OK
+AC1 | 金额提问后仍可转人工建单数 | 1 | 1 | evidence/session-logs.json | OK
 AC1 | 工单附带会话记录 | true | true | evidence/tickets.json | OK
+AC2 | 工单总数 | 2 | 2 | evidence/tickets.json | OK
 AC1 | 复核队列可读取 | true | true | evidence/review-queue.json | OK
 AC2 | 主流程页面消息数 | 4 | 4 | e2e/out/page-state.json | OK
-# 合计 21 行，MISMATCH 0 行
+# 合计 23 行，MISMATCH 0 行

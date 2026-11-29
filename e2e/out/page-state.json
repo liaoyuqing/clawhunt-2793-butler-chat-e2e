@@ -1,6 +1,6 @@
 {
     "route":  "pages/butler/chat",
-    "sessionId":  "caad08c3-8982-4ed5-b912-38b7ba5a7bf2",
+    "sessionId":  "22b173fb-7201-4f23-ad80-93e3df8e0c1c",
     "messages":  [
                      {
                          "seq":  1,
@@ -11,21 +11,21 @@
                          "reviewStatus":  "delivered",
                          "citations":  [
                                            {
-                                               "id":  "ee163a43-43aa-4ab6-9f80-1aea9477e2eb",
+                                               "id":  "c157f94f-2014-41ae-be62-8e041132bd2b",
                                                "code":  "KB-001",
                                                "title":  "会议室预订规则",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-001",
                                                "score":  1
                                            },
                                            {
-                                               "id":  "8dec3c80-043a-4408-b153-76183c64d364",
+                                               "id":  "1890eb9d-40f5-40a5-89db-e6d1ed1ee350",
                                                "code":  "KB-009",
                                                "title":  "会员权益与积分规则",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-009",
                                                "score":  0.1667
                                            },
                                            {
-                                               "id":  "f067343e-43dd-4945-9d69-8d8577f38ab2",
+                                               "id":  "2e4696bd-57d3-4f01-9f11-6be814bf5619",
                                                "code":  "KB-002",
                                                "title":  "停车位申请与访客停车",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-002",
@@ -56,7 +56,7 @@
                          "citations":  [
 
                                        ],
-                         "ticketId":  "b457c081-4a2e-4f58-b41e-f9b7979d3ba5"
+                         "ticketId":  "e706b77b-7497-4f07-aa42-d3985e01c128"
                      },
                      {
                          "seq":  4,

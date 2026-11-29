@@ -126,6 +126,10 @@ try {
   # 对外只回一句「已提交管家复核」，知识库正文进员工复核队列，不计入主流程四问。
   TapQ '#preset-review'  'q6 review';     Shot 'q6-review.jpg'  | Out-Null
 
+  # 金额上下文里仍然可以转人工：紧跟金额提问再点一次「转人工」，
+  # 证明「引导招商顾问」与「转人工建单」两条路同时可用，不计入主流程四问。
+  TapQ '#preset-handoff' 'q7 handoff after amount'; Shot 'q7-amount-handoff.jpg' | Out-Null
+
   $logs = Get-Json "$BaseUrl/service/session-logs"
   Save-Json $logs (Join-Path $EvidenceDir 'session-logs.json')
   $tickets = Get-Json "$BaseUrl/service/tickets"
