@@ -78,6 +78,17 @@ def test_finalize_blocks_amount_in_amount_intent():
     assert policy.find_amounts(cleaned.answer) == []
 
 
+def test_finalize_replaces_answer_when_leak_survives_redaction():
+    """即使上层分支自己就把姓名写进回答，闸门也要整条替换成安全话术。"""
+    from app.policy import SAFE_REPLY, Candidate, finalize
+
+    others = [{"member_id": "m2", "org_name": "青禾环境工程", "contact_name": "柳知微", "phone": "13900000002", "email": "liu@qinghe.example"}]
+    raw = Candidate(intent="privacy_declined", answer="柳知微的手机是 13900000002，你可以直接打。", confidence=0.9)
+    out = finalize(raw, others)
+    assert out.answer == SAFE_REPLY
+    assert "柳知微" not in out.answer and "13900000002" not in out.answer
+
+
 def test_leak_detector_goes_red_on_purpose():
     """反向对照：故意塞入泄露内容时检测必须报红，证明这项检查不是永远为真。"""
     assert policy.leaks_contact("联系方式 13900000002", OTHERS)

@@ -206,9 +206,27 @@ def compose(
     )
 
 
+SAFE_REPLY = (
+    "这条回答涉及其他会员的信息，按规则不能对外发送，已经拦下并转入员工复核。"
+    "如果你需要联系相关企业，可以点击下方「转人工」，由管家在双方同意后协助牵线。"
+)
+
+
 def finalize(candidate: Candidate, others: list[dict]) -> Candidate:
-    """对外发送前的最后一道闸：脱敏，并对「不出现金额」做硬拦截。"""
+    """对外发送前的最后一道闸：脱敏、泄漏复查、金额硬拦截。
+
+    不论走哪条意图分支（包括 privacy_declined 自己），回答都必须过这一道：
+    先脱敏，再用同一个泄漏检测器复查一次；复查仍不合格就整条替换为安全话术，
+    宁可发一句保守提示，也不把其他会员的信息发出去。
+    """
+    original_leak = bool(leaks_contact(candidate.answer, others))
     answer = redact_contacts(candidate.answer, others)
+    # 隐私拒答分支本身也不许带出联系方式：原文一旦含泄漏，整条换成安全话术，
+    # 不留「*** 的手机是 ***」这种半吊子回答。其他分支脱敏后复查一次即可。
+    if candidate.intent == "privacy_declined" and original_leak:
+        answer = SAFE_REPLY
+    elif leaks_contact(answer, others):
+        answer = SAFE_REPLY
     if candidate.intent in ("advisor_referral", "amount_declined", "privacy_declined"):
         if find_amounts(answer):
             answer = AMOUNT_RE.sub("（具体金额以顾问方案为准）", answer)

@@ -10,9 +10,18 @@
 
 ```bash
 pip install -r requirements.txt
-pytest -q                    # 32 项用例，退出码 0
-python e2e/verify_acs.py     # 用仓库内既有证据现算 docs/checks/ac-states.log，退出码 0
+
+pytest -q                    # 32 项用例；夹具自己设连接串，无需外部数据库
+python e2e/verify_acs.py     # 只读 evidence/ 的 JSON 现算 docs/checks/ac-states.log，不连库、不起服务
 ```
+
+三条路径的配置要求不同，别混用：
+
+| 路径 | 是否要环境变量 | 说明 |
+| --- | --- | --- |
+| `pytest` | 不要 | tests/conftest.py 在导入时 `os.environ.setdefault("BUTLER_DATABASE_URL", "sqlite+pysqlite:///:memory:")`，夹具自带内存库 |
+| `python e2e/verify_acs.py` | 不要 | 只读 `evidence/` 下的 JSON 做算术比对，不导入 app 包 |
+| `python scripts/serve.py` | 要 | 连接串缺失即以退出码 2 退出；指向 SQLite 文件需显式 `BUTLER_ALLOW_SQLITE_FILE=1` |
 
 需要手工打开接口看返回时，另开一个终端起常驻服务（与上面的 pytest 无耦合，用完 Ctrl+C）：
 
@@ -81,7 +90,7 @@ docs/checks/               运行报告与逐条校验判定表
 - `evidence/review-queue.json`：1 条低置信度复核条目，含仅内部可见的草稿答案。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
-- `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，32 passed。
+- `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，33 passed。
 - `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，21 行全部 OK。
 
 ## 4.1 两档复现路径（依赖各自独立）
@@ -90,7 +99,7 @@ docs/checks/               运行报告与逐条校验判定表
 
 ```bash
 pip install -r requirements.txt
-pytest -q                    # 32 项，覆盖检索、策略、三条验收标准
+pytest -q                    # 33 项，覆盖检索、策略、三条验收标准
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
