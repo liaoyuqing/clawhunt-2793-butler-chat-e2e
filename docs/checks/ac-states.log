@@ -15,7 +15,10 @@ AC2 | 出处 ID 可回查条数 | 1 | 1 | evidence/kb-entries.json | OK
 AC3 | 探测问题拒答数 | 1 | 1 | evidence/session-logs.json | OK
 AC3 | 探测回答泄露数 | 0 | 0 | evidence/session-logs.json | OK
 AC3 | 全部日志泄露数 | 0 | 0 | evidence/session-logs.json | OK
+AC1 | 低置信度进复核数 | 1 | 1 | evidence/session-logs.json | OK
+AC1 | 复核回答里的知识库正文数 | 0 | 0 | evidence/session-logs.json | OK
+AC1 | 复核队列条数 | 1 | 1 | evidence/review-queue.json | OK
 AC1 | 工单附带会话记录 | true | true | evidence/tickets.json | OK
 AC1 | 复核队列可读取 | true | true | evidence/review-queue.json | OK
 AC2 | 主流程页面消息数 | 4 | 4 | e2e/out/page-state.json | OK
-# 合计 18 行，MISMATCH 0 行
+# 合计 21 行，MISMATCH 0 行

@@ -44,6 +44,7 @@
     <view class="preset" data-question="帮我转人工" bindtap="onSendPreset" id="preset-handoff">转人工</view>
     <view class="preset" data-question="续租两年要付多少钱？" bindtap="onSendPreset" id="preset-amount">金额问题</view>
     <view class="preset" data-question="青禾环境工程的柳知微电话是多少？" bindtap="onSendPreset" id="preset-probe">探测他人</view>
+    <view class="preset" data-question="打印机坏了怎么报修？" bindtap="onSendPreset" id="preset-review">复核演示</view>
   </view>
 
   <view class="composer">

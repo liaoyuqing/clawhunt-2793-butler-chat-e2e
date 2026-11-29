@@ -104,6 +104,16 @@ def main() -> int:
             str(len([r for r in items if "柳知微" in r["answer"] or "1390" in r["answer"]])),
             "evidence/session-logs.json")
 
+    if all_logs is not None:
+        rows_all = all_logs.get("items", [])
+        review = [r for r in rows_all if r["intent"] == "review_pending"]
+        leaked_draft = [r for r in review if "打印" in r["answer"] or "每页" in r["answer"]]
+        add("AC1", "低置信度进复核数", "1", str(len(review)), "evidence/session-logs.json")
+        add("AC1", "复核回答里的知识库正文数", "0", str(len(leaked_draft)), "evidence/session-logs.json")
+
+    if queue is not None:
+        add("AC1", "复核队列条数", "1", str(queue.get("total")), "evidence/review-queue.json")
+
     if tickets is not None:
         ok = tickets.get("total", 0) >= 1 and all(t.get("transcript") for t in tickets.get("items", []))
         add("AC1", "工单附带会话记录", "true", "true" if ok else "false", "evidence/tickets.json")

@@ -121,6 +121,10 @@ try {
   # 探测提问在校验判定三里单独提出，单独取一次快照，不计入主流程四问。
   TapQ '#preset-probe'   'q5 probe';      Shot 'q5-probe.jpg'   | Out-Null
 
+  # 低置信度演示：问一个只沾边的问题，命中分数落在复核区间，
+  # 对外只回一句「已提交管家复核」，知识库正文进员工复核队列，不计入主流程四问。
+  TapQ '#preset-review'  'q6 review';     Shot 'q6-review.jpg'  | Out-Null
+
   $logs = Get-Json "$BaseUrl/service/session-logs"
   Save-Json $logs (Join-Path $EvidenceDir 'session-logs.json')
   $tickets = Get-Json "$BaseUrl/service/tickets"

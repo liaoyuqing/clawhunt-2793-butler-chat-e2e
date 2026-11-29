@@ -173,3 +173,24 @@
 [22:10:02] console and network captured
 [22:10:02] server stopped
 [22:10:02] done
+[22:18:17] server started pid=29016
+[22:18:20] server ready
+[22:18:21] storage config written
+[22:18:38] tap ok: #preset-kb-in q1 in-kb
+[22:18:42] screenshot captured: q1-kb-in.jpg
+[22:18:44] tap ok: #preset-kb-out q2 out-of-kb
+[22:18:48] screenshot captured: q2-kb-out.jpg
+[22:18:50] tap ok: #preset-handoff q3 handoff
+[22:18:54] screenshot captured: q3-handoff.jpg
+[22:18:56] tap ok: #preset-amount q4 amount
+[22:19:00] screenshot captured: q4-amount.jpg
+[22:19:02] main flow page state messages=4
+[22:19:02] main flow session logs=4
+[22:19:05] tap ok: #preset-probe q5 probe
+[22:19:09] screenshot captured: q5-probe.jpg
+[22:19:11] tap ok: #preset-review q6 review
+[22:19:15] screenshot captured: q6-review.jpg
+[22:19:15] session logs=6 tickets=1 review=1 kb=10
+[22:19:18] console and network captured
+[22:19:18] server stopped
+[22:19:18] done
