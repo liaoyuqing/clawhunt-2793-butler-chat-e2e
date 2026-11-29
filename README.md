@@ -85,7 +85,6 @@ docs/checks/               运行报告与逐条校验判定表
 
 ```bash
 pip install -r requirements.txt
-set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db
 pytest -q                    # 32 项，覆盖检索、策略、三条验收标准
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```

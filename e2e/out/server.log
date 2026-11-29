@@ -1,14 +1,14 @@
 seeded kb=10 members=3
 listening on 127.0.0.1:8000
-INFO:     127.0.0.1:63273 - "GET /healthz HTTP/1.1" 200 OK
-INFO:     127.0.0.1:52388 - "POST /api/v1/butler/sessions HTTP/1.1" 200 OK
-INFO:     127.0.0.1:60942 - "POST /api/v1/butler/sessions/b34f6373-9371-4804-ad2b-afbf211c7e30/messages HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57427 - "POST /api/v1/butler/sessions/b34f6373-9371-4804-ad2b-afbf211c7e30/messages HTTP/1.1" 200 OK
-INFO:     127.0.0.1:57449 - "POST /api/v1/butler/sessions/b34f6373-9371-4804-ad2b-afbf211c7e30/messages HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55780 - "POST /api/v1/butler/sessions/b34f6373-9371-4804-ad2b-afbf211c7e30/messages HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55803 - "GET /service/session-logs HTTP/1.1" 200 OK
-INFO:     127.0.0.1:55812 - "POST /api/v1/butler/sessions/b34f6373-9371-4804-ad2b-afbf211c7e30/messages HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62953 - "GET /service/session-logs HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62953 - "GET /service/tickets HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62953 - "GET /service/review-queue HTTP/1.1" 200 OK
-INFO:     127.0.0.1:62953 - "GET /kb/entries HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53188 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56500 - "POST /api/v1/butler/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49222 - "POST /api/v1/butler/sessions/1f9cce12-fb91-4c10-8661-7b01ca1eb65e/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49245 - "POST /api/v1/butler/sessions/1f9cce12-fb91-4c10-8661-7b01ca1eb65e/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57558 - "POST /api/v1/butler/sessions/1f9cce12-fb91-4c10-8661-7b01ca1eb65e/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57595 - "POST /api/v1/butler/sessions/1f9cce12-fb91-4c10-8661-7b01ca1eb65e/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58917 - "GET /service/session-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58943 - "POST /api/v1/butler/sessions/1f9cce12-fb91-4c10-8661-7b01ca1eb65e/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /service/session-logs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /service/tickets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /service/review-queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /kb/entries HTTP/1.1" 200 OK
