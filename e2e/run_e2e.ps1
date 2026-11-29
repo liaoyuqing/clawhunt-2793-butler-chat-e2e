@@ -80,6 +80,7 @@ $dbPath = $dbFile.Replace([char]92, [char]47)
 $env:DSH_E2E_HOST = '127.0.0.1'
 $env:BUTLER_HOST = $env:DSH_E2E_HOST
 $env:BUTLER_DATABASE_URL = 'sqlite+pysqlite:///' + $dbPath
+$env:BUTLER_ALLOW_SQLITE_FILE = '1'
 $env:BUTLER_PORT = "$Port"
 $proc = Start-Process -FilePath 'python' -ArgumentList 'scripts/serve.py' -WorkingDirectory $ProjectDir -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $OutDir 'server.log') -RedirectStandardError (Join-Path $OutDir 'server.err')
 Write-Log ('server started pid=' + $proc.Id)

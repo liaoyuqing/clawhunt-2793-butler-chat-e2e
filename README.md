@@ -17,10 +17,12 @@ python e2e/verify_acs.py     # 用仓库内既有证据现算 docs/checks/ac-sta
 需要手工打开接口看返回时，另开一个终端起常驻服务（与上面的 pytest 无耦合，用完 Ctrl+C）：
 
 ```bash
-set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db   # 必须显式注入；生产改为 PostgreSQL 16 连接串
+set BUTLER_DATABASE_URL=postgresql+psycopg://butler_app:<你的本地库口令>@db-example-01:5432/butler
 python scripts/seed.py                                 # 从 data/kb_seed.json 写入 10 条虚构知识条目与 3 名会员
 python scripts/serve.py                                # 前台常驻，默认监听本机回环
 ```
+
+这一段按统一技术约定指向 PostgreSQL 16；连接串不写进代码，也不给任何默认值。`scripts/serve.py` 启动前会先校验：连接串缺失直接以退出码 2 结束；连接串指向 SQLite 文件而没打开 `BUTLER_ALLOW_SQLITE_FILE=1` 时同样拒跑，避免把本地文件误当生产库。仓库里唯一用到 SQLite 的地方有两处，都是脚本自管的临时库、跑完即删：pytest 夹具用内存库，e2e/run_e2e.ps1 用 `e2e/out/butler.db` 并在结束时删除。
 
 配置只从环境变量读，仓库里没有任何密钥：
 
@@ -32,6 +34,7 @@ python scripts/serve.py                                # 前台常驻，默认�
 | `BUTLER_CONFIDENCE_LOW` | `0.30` | 低于即拒答；居中进复核队列 |
 | `BUTLER_PORT` | `8000` | 监听端口 |
 | `BUTLER_HOST` | `本机回环` | 监听地址，部署时由环境变量覆盖 |
+| `BUTLER_ALLOW_SQLITE_FILE` | 不设（拒跑） | 仅在取证脚本里打开，显式允许连接串指向 SQLite 文件；服务进程默认拒绝，防止误把本地文件当生产库 |
 
 ## 2. 目录
 
@@ -91,7 +94,7 @@ pytest -q                    # 32 项，覆盖检索、策略、三条验收标�
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
-pytest 全程通过 FastAPI TestClient 与内存 SQLite 驱动，不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 32 项。
+pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 32 项。
 
 **第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
 
