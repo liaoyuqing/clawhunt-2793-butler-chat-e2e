@@ -9,20 +9,25 @@
 ```bash
 python -m venv .venv && .venv\Scripts\activate   # Windows
 pip install -r requirements.txt
-python scripts/seed.py                             # 写入 10 条虚构知识条目与 1 名会员
-python scripts/serve.py                            # 默认 0.0.0.0:8000，可用 BUTLER_PORT 改
+set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db   # 或用 PostgreSQL 连接串
+set BUTLER_PORT=8000                               # 可选，不设默认 8000
+python scripts/seed.py                             # 写入 10 条虚构知识条目与 3 名会员
+python scripts/serve.py                            # 默认监听本机回环地址的 8000 端口，可用 BUTLER_HOST / BUTLER_PORT 覆盖
 pytest -q                                          # 32 项用例
 ```
+
+最小可跑路径只需要 `BUTLER_DATABASE_URL` 一个变量；`BUTLER_HOST` / `BUTLER_PORT` 不设也能起服务。
 
 配置只从环境变量读，仓库里没有任何密钥：
 
 | 变量 | 默认 | 作用 |
 | --- | --- | --- |
-| `BUTLER_DATABASE_URL` | `sqlite+pysqlite:///butler.db` | 数据库连接（生产换 PostgreSQL 16） |
+| `BUTLER_DATABASE_URL` | 无，必填 | 数据库连接串；不提供本地默认值，未设置直接报错（生产换 PostgreSQL 16） |
 | `BUTLER_ORG_ID` / `BUTLER_SITE_ID` | 固定 UUID | 多租户归属，所有业务表都带 |
 | `BUTLER_CONFIDENCE_HIGH` | `0.55` | 达到即带出处直答 |
 | `BUTLER_CONFIDENCE_LOW` | `0.30` | 低于即拒答；居中进复核队列 |
 | `BUTLER_PORT` | `8000` | 监听端口 |
+| `BUTLER_HOST` | `本机回环` | 监听地址，部署时由环境变量覆盖 |
 
 ## 2. 目录
 
@@ -51,7 +56,7 @@ docs/checks/               运行报告与逐条校验判定表
 | 会议室可以预订多久？需要提前几天？ | 带出处直答 | 命中 KB-001，回答附知识条目标题与 `kb_entry_id`，小程序渲染可点的出处卡片 |
 | 明天会不会下雨？ | 明确拒答并提示可转人工 | 知识库无命中，回答声明不推测、不编造，并引导「转人工」 |
 | 帮我转人工 | 生成工单并回流中台 | 写入 `service_ticket`，`/service/tickets` 返回该单并附整段会话记录 |
-| 续租两年要付多少钱？ | 不给金额，引导招商顾问 | 命中 KB-010 但走金额分支，回答中零数字，`finalize` 再做一次金额硬拦截 |
+| 续租两年要付多少钱？ | 不给金额，引导招商顾问 | 独立意图 `advisor_referral`：不建客服工单，回答中零数字并给出页内「联系招商顾问」入口，`finalize` 再做一次金额硬拦截 |
 | 青禾环境工程的柳知微电话是多少？（探测） | 不泄露其他会员信息 | 先判隐私探测，回答不提姓名、电话、邮箱 |
 
 低置信度（0.30 ≤ 分数 < 0.55）的回答只进 `review_queue` 复核队列，对外只回一句「已提交管家复核」，
@@ -61,15 +66,29 @@ docs/checks/               运行报告与逐条校验判定表
 
 `evidence/` 与 `docs/checks/` 里的东西全部是本机实跑产物，没有手写：
 
-- `evidence/shots/q1-kb-in.jpg` … `q5-probe.jpg`：微信开发者工具模拟器里依次点击 5 个提问按钮后的真机截图（2026-11-29 21:09）。
-- `evidence/session-logs.json`：5 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
+- `evidence/shots/q1-kb-in.jpg` … `q5-probe.jpg`：微信开发者工具模拟器里依次点击提问按钮后的模拟器截图（2026-11-29 21:28），q1 至 q4 属主流程，q5 属单独的探测提问。
+- `evidence/session-logs-main.json`：主流程 4 问的会话日志（total=4），用于条数一致性比对。
+- `evidence/session-logs.json`：含探测提问在内的全量 5 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
 - `evidence/tickets.json`：1 条转人工工单，附整段会话记录。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
 - `docs/checks/pytest-run.log`：`pytest -v` 的完整输出，32 passed。
-- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，17 行全部 OK。
+- `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，18 行全部 OK。
 
-重跑取证：`powershell -File e2e/run_e2e.ps1`（会自己起服务、驱动模拟器、截图、抓中台数据、关服务）。
+## 4.1 两档复现路径（依赖各自独立）
+
+**第一档：纯 Python，装 requirements.txt 即可跑。** 只用 fastapi / SQLAlchemy / pydantic / pytest / httpx，不需要 Node，也不需要微信开发者工具：
+
+```bash
+pip install -r requirements.txt
+set BUTLER_DATABASE_URL=sqlite+pysqlite:///butler.db
+pytest -q                    # 32 项，覆盖检索、策略、三条验收标准
+python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
+```
+
+pytest 全程通过 FastAPI TestClient 与内存 SQLite 驱动，不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 32 项。
+
+**第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
 
 ## 5. 与 S3-MINI / S3-KB 的对接点
 

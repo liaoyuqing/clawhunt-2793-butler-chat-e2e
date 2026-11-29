@@ -19,8 +19,9 @@ from scripts.seed import seed  # noqa: E402
 def main() -> int:
     result = seed()
     print(f"seeded kb={result['kb']} members={result['members']}", flush=True)
-    host = os.environ["BUTLER_HOST"]
-    port = int(os.environ["BUTLER_PORT"])
+    # 监听地址与端口只影响本机调试入口，允许缺省；数据库连接串没有默认值。
+    host = os.environ.get("BUTLER_HOST", "127.0.0.1")
+    port = int(os.environ.get("BUTLER_PORT", "8000"))
     print(f"listening on {host}:{port}", flush=True)
     uvicorn.run("app.main:app", host=host, port=port, log_level="info")
     return 0

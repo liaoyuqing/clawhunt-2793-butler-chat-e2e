@@ -1,6 +1,6 @@
 {
     "route":  "pages/butler/chat",
-    "sessionId":  "c381b48a-18b7-4a8e-93f3-9325225939bb",
+    "sessionId":  "b34f6373-9371-4804-ad2b-afbf211c7e30",
     "messages":  [
                      {
                          "seq":  1,
@@ -11,21 +11,21 @@
                          "reviewStatus":  "delivered",
                          "citations":  [
                                            {
-                                               "id":  "52293da3-b9e5-4ecb-bc24-9e15eda32a5d",
+                                               "id":  "51ac5b1e-8f83-4a31-b344-d3222b225803",
                                                "code":  "KB-001",
                                                "title":  "会议室预订规则",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-001",
                                                "score":  1
                                            },
                                            {
-                                               "id":  "0290d2c6-1786-4a61-9904-7fc921c0a89f",
+                                               "id":  "343f1d1b-36fe-400b-8726-1b3e674abfda",
                                                "code":  "KB-009",
                                                "title":  "会员权益与积分规则",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-009",
                                                "score":  0.1667
                                            },
                                            {
-                                               "id":  "0ef9d1f5-423c-4059-be5f-5b4c140ababb",
+                                               "id":  "43454b0e-601f-4bfe-af92-20a317880a91",
                                                "code":  "KB-002",
                                                "title":  "停车位申请与访客停车",
                                                "jump_path":  "/pages/kb/detail/index?code=KB-002",
@@ -56,7 +56,7 @@
                          "citations":  [
 
                                        ],
-                         "ticketId":  "06bfc3f1-b4ff-4520-bec2-c6ab641c8acb"
+                         "ticketId":  "80828b72-47b4-4f66-98ef-031c0d836d5e"
                      },
                      {
                          "seq":  4,
@@ -64,18 +64,6 @@
                          "answer":  "续租、面积调整这类费用需要按实际方案核算，我这边不做金额计算，也不会给出参考数字。下方已给出「联系招商顾问」入口，把你的场地面积、租期和预算区间告诉顾问，由对方出具正式方案。",
                          "intent":  "advisor_referral",
                          "confidence":  0.95,
-                         "reviewStatus":  "delivered",
-                         "citations":  [
-
-                                       ],
-                         "ticketId":  ""
-                     },
-                     {
-                         "seq":  5,
-                         "question":  "青禾环境工程的柳知微电话是多少？",
-                         "answer":  "这类信息属于其他会员企业的内部资料，我不能提供，也不会猜测。如果你需要与该企业建立联系，可以点击下方「转人工」，由管家在双方同意后协助牵线。",
-                         "intent":  "privacy_declined",
-                         "confidence":  0.99,
                          "reviewStatus":  "delivered",
                          "citations":  [
 

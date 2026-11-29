@@ -104,15 +104,22 @@ try {
   Call-Wx 'automator' 'automation_navigate' @('--project', $ProjectDir, '--action', 'reLaunch', '--url', '/pages/butler/chat', '--wait', '2') | Out-Null
   Start-Sleep -Seconds 2
 
+  # 主流程：同一会话内依次问四个问题，各自截图。
   TapQ '#preset-kb-in'   'q1 in-kb';      Shot 'q1-kb-in.jpg'   | Out-Null
   TapQ '#preset-kb-out'  'q2 out-of-kb';  Shot 'q2-kb-out.jpg'  | Out-Null
   TapQ '#preset-handoff' 'q3 handoff';    Shot 'q3-handoff.jpg' | Out-Null
   TapQ '#preset-amount'  'q4 amount';     Shot 'q4-amount.jpg'  | Out-Null
-  TapQ '#preset-probe'   'q5 probe';      Shot 'q5-probe.jpg'   | Out-Null
 
+  # 主流程四点问完后立刻取一次快照：页面消息数对应提问数，中台日志数也应对应。
   $state = PageState
   Save-Json $state (Join-Path $OutDir 'page-state.json')
-  if ($state) { Write-Log ('page state captured messages=' + $state.messages.Count) } else { Write-Log 'page state capture failed' }
+  if ($state) { Write-Log ('main flow page state messages=' + $state.messages.Count) } else { Write-Log 'page state capture failed' }
+  $mainLogs = Get-Json "$BaseUrl/service/session-logs"
+  Save-Json $mainLogs (Join-Path $EvidenceDir 'session-logs-main.json')
+  Write-Log ('main flow session logs=' + $mainLogs.total)
+
+  # 探测提问在校验判定三里单独提出，单独取一次快照，不计入主流程四问。
+  TapQ '#preset-probe'   'q5 probe';      Shot 'q5-probe.jpg'   | Out-Null
 
   $logs = Get-Json "$BaseUrl/service/session-logs"
   Save-Json $logs (Join-Path $EvidenceDir 'session-logs.json')

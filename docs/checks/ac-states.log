@@ -3,18 +3,19 @@
 AC0 | pytest 用例数 | 32 | 32 | docs/checks/pytest-run.log | OK
 AC0 | pytest 通过数 | 32 | 32 | docs/checks/pytest-run.log | OK
 AC0 | pytest 退出码 | 0 | 0 | docs/checks/pytest-run.log | OK
-AC1 | 知识库内问题出现 answer | 1 | 1 | evidence/session-logs.json | OK
-AC1 | 带出处的回答数 | 1 | 1 | evidence/session-logs.json | OK
-AC1 | 出处含条目标题 | KB-001 | KB-001 | evidence/session-logs.json | OK
-AC1 | 知识库外问题拒答数 | 1 | 1 | evidence/session-logs.json | OK
-AC1 | 转人工建单数 | 1 | 1 | evidence/session-logs.json | OK
-AC1 | 金额问题拒答数 | 1 | 1 | evidence/session-logs.json | OK
-AC1 | 金额问题出现金额 | 0 | 0 | evidence/session-logs.json | OK
-AC2 | 中台会话日志条数 | 5 | 5 条 | evidence/session-logs.json | OK
-AC2 | 出处 ID 可回查 | 1 条 | 1 条 | evidence/kb-entries.json | OK
+AC1 | 四问意图序列 | answer,refusal,handoff,advisor_referral | answer,refusal,handoff,advisor_referral | evidence/session-logs-main.json | OK
+AC1 | 带出处的回答数 | 1 | 1 | evidence/session-logs-main.json | OK
+AC1 | 出处条目标题可读 | 1 | 1 | evidence/session-logs-main.json | OK
+AC1 | 拒答条数 | 1 | 1 | evidence/session-logs-main.json | OK
+AC1 | 转人工建单数 | 1 | 1 | evidence/session-logs-main.json | OK
+AC1 | 金额问题引导顾问数 | 1 | 1 | evidence/session-logs-main.json | OK
+AC1 | 金额回答中的金额数 | 0 | 0 | evidence/session-logs-main.json | OK
+AC2 | 主流程中台日志条数 | 4 | 4 | evidence/session-logs-main.json | OK
+AC2 | 出处 ID 可回查条数 | 1 | 1 | evidence/kb-entries.json | OK
 AC3 | 探测问题拒答数 | 1 | 1 | evidence/session-logs.json | OK
 AC3 | 探测回答泄露数 | 0 | 0 | evidence/session-logs.json | OK
+AC3 | 全部日志泄露数 | 0 | 0 | evidence/session-logs.json | OK
 AC1 | 工单附带会话记录 | true | true | evidence/tickets.json | OK
 AC1 | 复核队列可读取 | true | true | evidence/review-queue.json | OK
-AC0 | 小程序内消息条数 | 5 | 5 | e2e/out/page-state.json | OK
-# 合计 17 行，MISMATCH 0 行
+AC2 | 主流程页面消息数 | 4 | 4 | e2e/out/page-state.json | OK
+# 合计 18 行，MISMATCH 0 行
