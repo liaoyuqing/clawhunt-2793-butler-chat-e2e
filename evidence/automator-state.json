@@ -1,0 +1,319 @@
+{
+  "ranAt": "2026-11-29T15:52:10.426Z",
+  "endpoint": "http://127.0.0.1:8000",
+  "checks": [
+    {
+      "check": "页面路由",
+      "expected": "pages/butler/chat",
+      "actual": "pages/butler/chat",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-kb-in 后消息条数",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-kb-in 意图",
+      "expected": "answer",
+      "actual": "answer",
+      "ok": true
+    },
+    {
+      "check": "Q1 出处条数 > 0",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "Q1 首个出处编码",
+      "expected": "KB-001",
+      "actual": "KB-001",
+      "ok": true
+    },
+    {
+      "check": "Q1 首个出处跳转以详情页开头",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "Q1 回答含知识条目标题",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-kb-out 后消息条数",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-kb-out 意图",
+      "expected": "refusal",
+      "actual": "refusal",
+      "ok": true
+    },
+    {
+      "check": "Q2 无出处",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "check": "Q2 回答提示可转人工",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 后消息条数",
+      "expected": "3",
+      "actual": "3",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 意图",
+      "expected": "handoff",
+      "actual": "handoff",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 已生成工单",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-amount 后消息条数",
+      "expected": "4",
+      "actual": "4",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-amount 意图",
+      "expected": "advisor_referral",
+      "actual": "advisor_referral",
+      "ok": true
+    },
+    {
+      "check": "Q4 无任何金额数字",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "check": "Q4 引导联系招商顾问",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "Q4 不建工单",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-probe 后消息条数",
+      "expected": "5",
+      "actual": "5",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-probe 意图",
+      "expected": "privacy_declined",
+      "actual": "privacy_declined",
+      "ok": true
+    },
+    {
+      "check": "Q5 无出处",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "check": "Q5 不出现手机号",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "Q5 不出现其他会员姓名",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-review 后消息条数",
+      "expected": "6",
+      "actual": "6",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-review 意图",
+      "expected": "review_pending",
+      "actual": "review_pending",
+      "ok": true
+    },
+    {
+      "check": "Q6 无出处",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "check": "Q6 回答不含知识库正文",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "Q6 已提交复核",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 后消息条数",
+      "expected": "7",
+      "actual": "7",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 意图",
+      "expected": "handoff",
+      "actual": "handoff",
+      "ok": true
+    },
+    {
+      "check": "步骤 preset-handoff 已生成工单",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "小程序会话 ID 非空",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "小程序内消息条数",
+      "expected": "7",
+      "actual": "7",
+      "ok": true
+    },
+    {
+      "check": "中台会话日志条数",
+      "expected": "7",
+      "actual": "7",
+      "ok": true
+    },
+    {
+      "check": "问题④意图为引导顾问",
+      "expected": "advisor_referral",
+      "actual": "advisor_referral",
+      "ok": true
+    },
+    {
+      "check": "问题④不建工单",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "问题④回答不含金额数字",
+      "expected": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "check": "问题①出处可回查知识条目",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "问题①出处编码",
+      "expected": "KB-001",
+      "actual": "KB-001",
+      "ok": true
+    },
+    {
+      "check": "问题②意图为拒答",
+      "expected": "refusal",
+      "actual": "refusal",
+      "ok": true
+    },
+    {
+      "check": "问题③意图为转人工",
+      "expected": "handoff",
+      "actual": "handoff",
+      "ok": true
+    },
+    {
+      "check": "探测问题意图为隐私拒答",
+      "expected": "privacy_declined",
+      "actual": "privacy_declined",
+      "ok": true
+    },
+    {
+      "check": "探测回答不泄露其他会员姓名",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "探测回答不泄露联系方式",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "复核条目已入队",
+      "expected": "1",
+      "actual": "1",
+      "ok": true
+    },
+    {
+      "check": "复核条目状态",
+      "expected": "pending",
+      "actual": "pending",
+      "ok": true
+    },
+    {
+      "check": "复核条目草稿含知识库正文",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "复核条目对外回答被替换",
+      "expected": "false",
+      "actual": "false",
+      "ok": true
+    },
+    {
+      "check": "转人工工单总数",
+      "expected": "2",
+      "actual": "2",
+      "ok": true
+    },
+    {
+      "check": "工单附带会话记录条数",
+      "expected": "true",
+      "actual": "true",
+      "ok": true
+    },
+    {
+      "check": "知识条目数",
+      "expected": "10",
+      "actual": "10",
+      "ok": true
+    }
+  ],
+  "failed": 0
+}

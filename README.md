@@ -84,7 +84,7 @@ docs/checks/               运行报告与逐条校验判定表
 
 `evidence/` 与 `docs/checks/` 里的东西全部是本机实跑产物，没有手写：
 
-- `evidence/shots/auto-q1-kb-in.png` … `auto-q7-amount-handoff.png`：官方 miniprogram-automator 在微信开发者工具模拟器里依次点击提问按钮后截的图（2026-11-29 23:55），q1 至 q4 属主流程，q5 是探测提问，q6 是低置信度复核演示，q7 是金额问答之后再转人工。`q1-kb-in.png` 等同名文件是同一轮的另一份拷贝。
+- `evidence/shots/auto-q1-kb-in.png` … `auto-q7-amount-handoff.png`：官方 miniprogram-automator 在微信开发者工具模拟器里依次点击提问按钮后截的图（2026-11-29 23:55），q1 至 q4 属主流程，q5 是探测提问，q6 是低置信度复核演示，q7 是金额问答之后再转人工。
 - `evidence/session-logs-main.json`：主流程 4 问的会话日志（total=4），用于条数一致性比对。
 - `evidence/session-logs.json`：含探测、复核演示与二次转人工在内的全量 7 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
 - `evidence/tickets.json`：2 条转人工工单（问题③ 一张、金额问答之后再次转人工一张），各附整段会话记录。
@@ -92,7 +92,7 @@ docs/checks/               运行报告与逐条校验判定表
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
 - `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，33 passed、4 skipped（跳过的是四条需要开发者工具的用例）。
-- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 输出，4 passed，四条用例实测驱动了模拟器。
+- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 全量输出，37 passed，其中 4 条用例实测驱动了模拟器。
 - `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，26 行全部 OK。
 - `evidence/automator-state.json`：本次模拟器实跑的 52 条检查清单，含每条的期望值与实测值。
 

@@ -1,74 +1,75 @@
 {
-    "items":  [
-                  {
-                      "id":  "c157f94f-2014-41ae-be62-8e041132bd2b",
-                      "code":  "KB-001",
-                      "title":  "会议室预订规则",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-001",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "2e4696bd-57d3-4f01-9f11-6be814bf5619",
-                      "code":  "KB-002",
-                      "title":  "停车位申请与访客停车",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-002",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "375bdf95-0525-4e44-819b-8689a37b3098",
-                      "code":  "KB-003",
-                      "title":  "打印复印服务",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-003",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "937b6422-f166-4e42-82fa-d093d8f8142f",
-                      "code":  "KB-004",
-                      "title":  "活动报名流程",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-004",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "ce676516-0153-4621-9bae-63a508a054fb",
-                      "code":  "KB-005",
-                      "title":  "快递收发与代收",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-005",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "9537e45a-a847-4f2a-afa4-f930dacd3fe1",
-                      "code":  "KB-006",
-                      "title":  "前台接待与访客登记",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-006",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "8c23cfff-b230-4239-b3e4-3df1b9f5b31d",
-                      "code":  "KB-007",
-                      "title":  "空调与工位报修",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-007",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "352e053a-7a30-4f7f-a916-a982c7da3be2",
-                      "code":  "KB-008",
-                      "title":  "门禁卡与临时门禁",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-008",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "1890eb9d-40f5-40a5-89db-e6d1ed1ee350",
-                      "code":  "KB-009",
-                      "title":  "会员权益与积分规则",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-009",
-                      "status":  "published"
-                  },
-                  {
-                      "id":  "7d52cc78-494d-486a-b3c0-4add0e705060",
-                      "code":  "KB-010",
-                      "title":  "场地租赁与招商咨询",
-                      "jump_path":  "/pages/kb/detail/index?code=KB-010",
-                      "status":  "published"
-                  }
-              ]
+  "items": [
+    {
+      "id": "3800a431-b46f-4a36-9603-acce5cb88131",
+      "code": "KB-001",
+      "title": "会议室预订规则",
+      "jump_path": "/pages/kb/detail/index?code=KB-001",
+      "status": "published"
+    },
+    {
+      "id": "3a6b98d1-131f-4e67-8b3b-53d9b00d9627",
+      "code": "KB-002",
+      "title": "停车位申请与访客停车",
+      "jump_path": "/pages/kb/detail/index?code=KB-002",
+      "status": "published"
+    },
+    {
+      "id": "a897f851-6957-4a33-b492-dd3d3bed7978",
+      "code": "KB-003",
+      "title": "打印复印服务",
+      "jump_path": "/pages/kb/detail/index?code=KB-003",
+      "status": "published"
+    },
+    {
+      "id": "a18d5491-516e-46e2-bd2f-fac71ba7a3a9",
+      "code": "KB-004",
+      "title": "活动报名流程",
+      "jump_path": "/pages/kb/detail/index?code=KB-004",
+      "status": "published"
+    },
+    {
+      "id": "fc8aab27-2906-4759-8d7f-792f83eb8841",
+      "code": "KB-005",
+      "title": "快递收发与代收",
+      "jump_path": "/pages/kb/detail/index?code=KB-005",
+      "status": "published"
+    },
+    {
+      "id": "1d42bf3f-9124-4034-8add-54f0e3a7faee",
+      "code": "KB-006",
+      "title": "前台接待与访客登记",
+      "jump_path": "/pages/kb/detail/index?code=KB-006",
+      "status": "published"
+    },
+    {
+      "id": "c2f8555d-97d3-4359-a224-e741ab4dd61e",
+      "code": "KB-007",
+      "title": "空调与工位报修",
+      "jump_path": "/pages/kb/detail/index?code=KB-007",
+      "status": "published"
+    },
+    {
+      "id": "c47a6582-e1b1-48ec-b239-e3468033feff",
+      "code": "KB-008",
+      "title": "门禁卡与临时门禁",
+      "jump_path": "/pages/kb/detail/index?code=KB-008",
+      "status": "published"
+    },
+    {
+      "id": "6badf72f-9f34-475c-9dd9-c5ceb77cc72f",
+      "code": "KB-009",
+      "title": "会员权益与积分规则",
+      "jump_path": "/pages/kb/detail/index?code=KB-009",
+      "status": "published"
+    },
+    {
+      "id": "bbbf2717-0eed-4bf3-915f-98b8ed84310b",
+      "code": "KB-010",
+      "title": "场地租赁与招商咨询",
+      "jump_path": "/pages/kb/detail/index?code=KB-010",
+      "status": "published"
+    }
+  ],
+  "total": 10
 }
