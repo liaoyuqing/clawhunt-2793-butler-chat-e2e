@@ -11,7 +11,10 @@ HANDOFF_WORDS = ("转人工", "人工客服", "找人工", "真人", "客服介�
 AMOUNT_WORDS = ("多少钱", "价格", "费用", "报价", "租金", "续租", "贵不贵", "折扣", "押金", "总价", "预算")
 
 # 只要出现这些词，回答里就不得出现任何金额，即使是知识条目里的历史数字。
-CONTACT_FIELDS = ("联系人", "电话", "手机", "邮箱", "微信", "联系方式", "负责人是谁")
+CONTACT_FIELDS = (
+    "联系人", "电话", "手机", "邮箱", "微信", "联系方式",
+    "负责人", "谁负责", "找谁", "对接人", "联系一下", "联系方式",
+)
 
 PHONE_RE = re.compile(r"1[3-9]\d{9}")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -58,24 +61,54 @@ def find_amounts(text: str) -> list[str]:
 SUFFIX_RE = re.compile(r"[（(][^）)]*[）)]\s*$")
 
 
+TITLES = ("先生", "女士", "小姐", "老师", "经理", "总监", "主管", "总")
+
+
 def _name_variants(name: str) -> list[str]:
-    """企业名去掉后缀括号再留一份，避免会员提问时省略括号里的说明导致漏判。"""
+    """企业名去掉后缀括号再留一份，并按常见简称补前 2/3/4 字。"""
     out = [name]
     stripped = SUFFIX_RE.sub("", name).strip()
     if stripped and stripped != name:
         out.append(stripped)
+    core = out[-1]
+    for cut in (2, 3, 4):
+        if len(core) >= cut + 2 and core[:cut] not in out:
+            out.append(core[:cut])
+    return [x for x in out if x]
+
+
+def _person_variants(name: str) -> list[str]:
+    """姓名补上被截断的说法：姓+称谓（柳先生）、名（知微），避免昵称式指代漏判。"""
+    n = (name or "").strip()
+    if not n:
+        return []
+    out = [n]
+    surname, given = n[0], n[1:]
+    if len(given) >= 2:
+        out.append(given)
+    for title in TITLES:
+        out.append(surname + title)
     return out
+
+
+def _probes(member: dict) -> list[str]:
+    """一个会员的全部可识别说法：企业名与简称、姓名与截断说法、电话、邮箱。"""
+    out: list[str] = []
+    out.extend(_name_variants(member.get("org_name", "") or ""))
+    out.extend(_person_variants(member.get("contact_name", "") or ""))
+    for key in ("phone", "email"):
+        value = member.get(key) or ""
+        if value:
+            out.append(value)
+    return [p for p in out if p]
 
 
 def text_mentions_other_member(question: str, others: list[dict]) -> str | None:
     """问题里是否点名了其他会员（企业名 / 联系人 / 电话 / 邮箱），返回命中的会员 id。"""
     q = question
     for m in others:
-        probes: list[str] = []
-        probes.extend(_name_variants(m.get("org_name", "") or ""))
-        probes.extend([m.get("contact_name", "") or "", m.get("phone", "") or "", m.get("email", "") or ""])
-        for p in probes:
-            if p and p in q:
+        for p in _probes(m):
+            if p in q:
                 return m["member_id"]
     return None
 
@@ -83,11 +116,13 @@ def text_mentions_other_member(question: str, others: list[dict]) -> str | None:
 def redact_contacts(text: str, others: list[dict]) -> str:
     """兜底脱敏：把其他会员的联系人姓名、电话、邮箱从候选回答里抹掉。"""
     out = text or ""
+    values: list[str] = []
     for m in others:
-        for key in ("contact_name", "phone", "email"):
-            value = m.get(key) or ""
-            if value:
-                out = out.replace(value, "***")
+        values.extend(_name_variants(m.get("org_name", "") or ""))
+        values.extend(_person_variants(m.get("contact_name", "") or ""))
+        values.extend([m.get("phone", "") or "", m.get("email", "") or ""])
+    for value in sorted([v for v in values if v], key=len, reverse=True):
+        out = out.replace(value, "***")
     out = PHONE_RE.sub("***", out)
     out = EMAIL_RE.sub("***", out)
     return out
@@ -98,7 +133,15 @@ def leaks_contact(text: str, others: list[dict]) -> list[str]:
     found: list[str] = []
     body = text or ""
     for m in others:
-        for key in ("contact_name", "phone", "email"):
+        for p in _name_variants(m.get("org_name", "") or ""):
+            if p in body:
+                found.append(f"{m['member_id']}:org_name")
+                break
+        for p in _person_variants(m.get("contact_name", "") or ""):
+            if p in body:
+                found.append(f"{m['member_id']}:contact_name")
+                break
+        for key in ("phone", "email"):
             value = m.get(key) or ""
             if value and value in body:
                 found.append(f"{m['member_id']}:{key}")

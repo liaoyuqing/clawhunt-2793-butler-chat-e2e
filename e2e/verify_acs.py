@@ -101,8 +101,8 @@ def main() -> int:
     add("AC0", "pytest 退出码", "0", str(code), "docs/checks/pytest-run.log")
 
     wx_total, wx_passed, wx_failed = wx_totals()
-    add("AC0", "含模拟器驱动的全量用例数", "37", str(wx_total), "docs/checks/pytest-run-wx.log")
-    add("AC0", "含模拟器驱动的全量通过数", "37", str(wx_passed), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量用例数", "39", str(wx_total), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量通过数", "39", str(wx_passed), "docs/checks/pytest-run-wx.log")
     add("AC0", "含模拟器驱动的全量失败数", "0", str(wx_failed), "docs/checks/pytest-run-wx.log")
 
     if main_logs is None:

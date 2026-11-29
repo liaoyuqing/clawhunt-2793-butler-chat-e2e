@@ -1,10 +1,10 @@
 # 验收状态比对表（由 e2e/verify_acs.py 生成，不要手改）
 # 字段：AC | 检查项 | 期望值 | 实测值 | 证据文件 | 结论
-AC0 | pytest 用例数 | 33 | 33 | docs/checks/pytest-run.log | OK
-AC0 | pytest 通过数 | 33 | 33 | docs/checks/pytest-run.log | OK
+AC0 | pytest 用例数 | 35 | 35 | docs/checks/pytest-run.log | OK
+AC0 | pytest 通过数 | 35 | 35 | docs/checks/pytest-run.log | OK
 AC0 | pytest 退出码 | 0 | 0 | docs/checks/pytest-run.log | OK
-AC0 | 含模拟器驱动的全量用例数 | 37 | 37 | docs/checks/pytest-run-wx.log | OK
-AC0 | 含模拟器驱动的全量通过数 | 37 | 37 | docs/checks/pytest-run-wx.log | OK
+AC0 | 含模拟器驱动的全量用例数 | 39 | 39 | docs/checks/pytest-run-wx.log | OK
+AC0 | 含模拟器驱动的全量通过数 | 39 | 39 | docs/checks/pytest-run-wx.log | OK
 AC0 | 含模拟器驱动的全量失败数 | 0 | 0 | docs/checks/pytest-run-wx.log | OK
 AC1 | 四问意图序列 | answer,refusal,handoff,advisor_referral | answer,refusal,handoff,advisor_referral | evidence/session-logs-main.json | OK
 AC1 | 带出处的回答数 | 1 | 1 | evidence/session-logs-main.json | OK

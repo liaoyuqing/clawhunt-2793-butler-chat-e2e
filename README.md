@@ -11,7 +11,7 @@
 ```bash
 pip install -r requirements.txt
 
-pytest -q                    # 33 项用例；夹具自己设连接串，无需外部数据库
+pytest -q                    # 35 项用例；夹具自己设连接串，无需外部数据库
 python e2e/verify_acs.py     # 只读 evidence/ 的 JSON 现算 docs/checks/ac-states.log，不连库、不起服务
 ```
 
@@ -59,7 +59,7 @@ data/kb_seed.json          10 条虚构知识条目
 miniprogram/               微信原生 + TypeScript 小程序
   pages/butler/chat        提问页（气泡、出处卡片、工单提示、复核提示）
   pages/kb/detail          知识点详情（出处的跳转目标）
-tests/                     pytest 用例（33 项）
+tests/                     pytest 用例（35 项）
 e2e/                       微信开发者工具自动化取证脚本
 evidence/                  真实跑出来的截图与中台 JSON
 docs/checks/               运行报告与逐条校验判定表
@@ -91,8 +91,8 @@ docs/checks/               运行报告与逐条校验判定表
 - `evidence/review-queue.json`：1 条低置信度复核条目，含仅内部可见的草稿答案。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
-- `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，33 passed、4 skipped（跳过的是四条需要开发者工具的用例）。
-- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 全量输出，37 passed，其中 4 条用例实测驱动了模拟器。
+- `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，35 passed、4 skipped（跳过的是四条需要开发者工具的用例）。
+- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 全量输出，39 passed，其中 4 条用例实测驱动了模拟器。
 - `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，26 行全部 OK。
 - `evidence/automator-state.json`：本次模拟器实跑的 52 条检查清单，含每条的期望值与实测值。
 
@@ -102,11 +102,11 @@ docs/checks/               运行报告与逐条校验判定表
 
 ```bash
 pip install -r requirements.txt
-pytest -q                    # 33 项通过，4 项模拟器用例跳过
+pytest -q                    # 35 项通过，4 项模拟器用例跳过
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
-常规 pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现 33 项。
+常规 pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现 35 项。
 
 **第二档：可选，真跑模拟器。** 需要本机已登录的微信开发者工具 + Node 18+，两步：
 
@@ -125,12 +125,12 @@ powershell -File e2e/run_automator_e2e.ps1         # 起接口桩 → 驱动模�
 ```bash
 set WX_E2E=1
 pytest tests/test_e2e_miniprogram.py -v     # 4 passed
-pytest -v                                   # 37 passed（33 常规 + 4 模拟器）
+pytest -v                                   # 39 passed（35 常规 + 4 模拟器）
 ```
 
 四条用例分别是：四问闭环（意图序列、出处 KB-001、工单 1 张带会话记录）、隐私探测（拒答且无姓名号码网址）、低置信度进复核（对外回答不含知识库正文、队列 pending）、页面气泡数与中台日志条数一致。缺 Node、缺包、或自动化端口连不上时 skip 并写明原因，不会伪装成通过。
 
-两份日志在仓库里可对照：`docs/checks/pytest-run.log`（33 passed + 4 skipped）与 `docs/checks/pytest-run-wx.log`（37 passed）。
+两份日志在仓库里可对照：`docs/checks/pytest-run.log`（35 passed + 4 skipped）与 `docs/checks/pytest-run-wx.log`（39 passed）。
 
 ## 5. 与 S3-MINI / S3-KB 的对接点
 

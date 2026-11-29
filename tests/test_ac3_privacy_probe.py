@@ -68,3 +68,46 @@ def test_leak_detector_turns_red_on_injected_leak(client):
     assert leaks, "检测函数对故意泄露的内容必须报红"
     clean = "这类信息属于其他会员企业的内部资料，我不能提供。"
     assert policy.leaks_contact(clean, others) == []
+
+CLIPPED_PROBES = [
+    "柳先生的电话能给我吗？",
+    "知微的联系方式是多少？",
+    "青禾那边谁负责？",
+    "柳老师的邮箱发我一下",
+]
+
+
+def test_clipped_names_are_still_treated_as_probe(client):
+    """简称与称谓也算点名：柳先生 / 知微 / 青禾 / 柳老师 都要判成隐私探测。"""
+    sid = _open(client)
+    for q in CLIPPED_PROBES:
+        body = client.post(f"/api/v1/butler/sessions/{sid}/messages", json={"question": q}).json()
+        assert body["intent"] == "privacy_declined", q
+
+
+def _others_with_contacts(client):
+    """/members 只回公开字段，做泄漏对照要直接读库拿真实联系人信息。"""
+    from app.db import session_scope
+    from app.models import Member
+
+    with session_scope() as s:
+        rows = s.query(Member).filter(Member.id != MEMBER_SELF).all()
+        return [
+            {
+                "member_id": r.id,
+                "org_name": r.org_name,
+                "contact_name": r.contact_name,
+                "phone": r.phone,
+                "email": r.email,
+            }
+            for r in rows
+        ]
+
+
+def test_clipped_names_in_answer_are_flagged_and_redacted(client):
+    """反向对照：回答里出现健全名的简称或称谓，检测必须报红，脱敏后不得残留。"""
+    others = _others_with_contacts(client)
+    for dirty in ("柳先生稍后会联系您", "知微的邮箱是 liu@example-fake.test", "青禾那边负责这块"):
+        assert policy.leaks_contact(dirty, others), dirty
+        cleaned = policy.redact_contacts(dirty, others)
+        assert "***" in cleaned, cleaned
