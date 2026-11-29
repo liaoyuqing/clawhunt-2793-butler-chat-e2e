@@ -19,7 +19,7 @@ python e2e/verify_acs.py     # 只读 evidence/ 的 JSON 现算 docs/checks/ac-s
 
 | 路径 | 是否要环境变量 | 说明 |
 | --- | --- | --- |
-| `pytest` | 不要 | tests/conftest.py 在导入时 `os.environ.setdefault("BUTLER_DATABASE_URL", "sqlite+pysqlite:///:memory:")`，夹具自带内存库 |
+| `pytest` | 不要 | tests/conftest.py 在导入时把 `os.environ["BUTLER_DATABASE_URL"]` 强制写成内存库，不继承外部值，夹具自带内存库 |
 | `python e2e/verify_acs.py` | 不要 | 只读 `evidence/` 下的 JSON 做算术比对，不导入 app 包 |
 | `python scripts/serve.py` | 要 | 连接串缺失即以退出码 2 退出；指向 SQLite 文件需显式 `BUTLER_ALLOW_SQLITE_FILE=1` |
 
@@ -106,7 +106,7 @@ pytest -q                    # 35 项通过，4 项模拟器用例跳过
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
-常规 pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现 35 项。
+常规 pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内强制 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现 35 项。并发取号的 `SELECT ... FOR UPDATE` 是 PostgreSQL 语义，SQLite 方言自动忽略，行锁行为需在 PostgreSQL 16 上验证，仓库不声称已在 SQLite 下验证过并发。
 
 **第二档：可选，真跑模拟器。** 需要本机已登录的微信开发者工具 + Node 18+，两步：
 
@@ -131,6 +131,11 @@ pytest -v                                   # 39 passed（35 常规 + 4 模拟�
 四条用例分别是：四问闭环（意图序列、出处 KB-001、工单 1 张带会话记录）、隐私探测（拒答且无姓名号码网址）、低置信度进复核（对外回答不含知识库正文、队列 pending）、页面气泡数与中台日志条数一致。缺 Node、缺包、或自动化端口连不上时 skip 并写明原因，不会伪装成通过。
 
 两份日志在仓库里可对照：`docs/checks/pytest-run.log`（35 passed + 4 skipped）与 `docs/checks/pytest-run-wx.log`（39 passed）。
+
+
+## 4.3 证据文件的来源（离线核验为什么成立）
+
+`evidence/` 与 `docs/checks/` 下的 JSON、日志、截图都是**随仓库提交的静态文件**，`python e2e/verify_acs.py` 读的就是它们，因此离线核验不需要先跑模拟器、也不需要本机装有开发者工具。只有想自己重跑一遍"实跑档"的人，才需要按 4.1 第二档重新生成这批文件。
 
 ## 5. 与 S3-MINI / S3-KB 的对接点
 
