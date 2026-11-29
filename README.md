@@ -95,6 +95,8 @@ pytest 全程通过 FastAPI TestClient 与内存 SQLite 驱动，不触碰小程
 
 **第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
 
+取证脚本会自己把 `BUTLER_DATABASE_URL` 指向 `e2e/out/butler.db`（仓库内临时路径，不写系统盘其他位置），跑完立刻删库；同时用 `removeStorageSync` 抹掉写进模拟器的 `butler_config`，删掉 `server.log` / `server.err` 与临时参数文件。这张截图和 JSON 证据已另存到 `evidence/`，本机不留带会员对话的数据库，也不留测试登录配置。
+
 ## 5. 与 S3-MINI / S3-KB 的对接点
 
 本单依赖的两个上游在交付环境里不可用，因此按其接口形状做了可运行的桩：

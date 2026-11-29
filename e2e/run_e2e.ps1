@@ -141,6 +141,14 @@ try {
 }
 finally {
   if ($proc -and -not $proc.HasExited) { $proc.Kill(); Write-Log 'server stopped' }
+
+  # 清场：抹掉模拟器里写入的测试配置，删掉本次生成的会话库与临时参数文件，
+  # 避免在本机留下带会员对话的数据库或残留登录态配置。截图与 JSON 证据已另存于 evidence/。
+  $rmArgs = Join-Path $OutDir 'clear-storage.json'
+  ConvertTo-Json -InputObject @('butler_config') -Depth 3 -Compress | Set-Content -Path $rmArgs -Encoding utf8
+  Call-Wx 'automator' 'automation_wx_api' @('--project', $ProjectDir, '--action', 'call', '--method', 'removeStorageSync', '--args-file', $rmArgs) | Out-Null
+  Remove-Item -Force -ErrorAction SilentlyContinue $rmArgs, $cfgArgs, $dbFile, (Join-Path $OutDir 'server.log'), (Join-Path $OutDir 'server.err')
+  Write-Log 'local test config and session db removed'
 }
 
 Write-Log 'done'
