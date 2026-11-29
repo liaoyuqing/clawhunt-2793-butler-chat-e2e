@@ -176,7 +176,8 @@ def compose(
                 intent="answer",
                 answer=f"{best.doc.title}：{snippet}",
                 confidence=best.score,
-                citations=[citation_of(h) for h in hits],
+                # 只把命中的那一条作为出处，避免把弱相关的条目也挂上去误导会员。
+                citations=[citation_of(best)],
             )
         if best.score >= confidence_low:
             snippet = build_snippet(best.doc.body, best.matched_terms)

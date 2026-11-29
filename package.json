@@ -7,9 +7,10 @@
   "scripts": {
     "test": "python -m pytest -q",
     "serve": "python -m uvicorn app.main:app",
-    "seed": "python -m scripts.seed"
+    "seed": "python -m scripts.seed",
+    "e2e:mp": "node e2e/automator_e2e.js"
   },
   "devDependencies": {
-    "miniprogram-automator": "0.13.0"
+    "miniprogram-automator": "^0.13.0"
   }
 }

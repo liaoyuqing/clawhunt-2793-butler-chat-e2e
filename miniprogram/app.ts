@@ -10,6 +10,10 @@ App({
   readConfig() {
     try {
       const cfg = wx.getStorageSync("butler_config") || {};
+      // 接口地址变了就丢掉旧会话：旧会话在另一套后端里不存在，继续用会整串 404。
+      if (cfg.apiBase && cfg.apiBase !== this.globalData.apiBase) {
+        this.globalData.sessionId = "";
+      }
       if (cfg.apiBase) this.globalData.apiBase = cfg.apiBase;
       if (cfg.memberId) this.globalData.memberId = cfg.memberId;
     } catch (err) {

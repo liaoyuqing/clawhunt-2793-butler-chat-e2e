@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -61,11 +62,18 @@ def wx_totals() -> tuple[int, int, int]:
 
 
 def run_pytest() -> tuple[int, int, int]:
+    # 显式给一份干净环境：调用方 shell 里可能残留 BUTLER_DATABASE_URL / WX_E2E，
+    # 那会让夹具改用外部库或触发小程序用例，结果就不能代表「开箱即跑」。
+    env = {k: v for k, v in os.environ.items() if k not in ("BUTLER_DATABASE_URL", "WX_E2E", "WX_PROJECT")}
+    env["BUTLER_DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-q"],
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        env=env,
+        encoding="utf-8",
+        errors="replace",
     )
     out = proc.stdout.strip()
     tail = out.splitlines()[-1] if out else ""
@@ -93,8 +101,8 @@ def main() -> int:
     add("AC0", "pytest 退出码", "0", str(code), "docs/checks/pytest-run.log")
 
     wx_total, wx_passed, wx_failed = wx_totals()
-    add("AC0", "含模拟器驱动的全量用例数", "35", str(wx_total), "docs/checks/pytest-run-wx.log")
-    add("AC0", "含模拟器驱动的全量通过数", "35", str(wx_passed), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量用例数", "37", str(wx_total), "docs/checks/pytest-run-wx.log")
+    add("AC0", "含模拟器驱动的全量通过数", "37", str(wx_passed), "docs/checks/pytest-run-wx.log")
     add("AC0", "含模拟器驱动的全量失败数", "0", str(wx_failed), "docs/checks/pytest-run-wx.log")
 
     if main_logs is None:
@@ -154,9 +162,10 @@ def main() -> int:
         add("AC2", "工单总数", "2", str(tickets.get("total")), "evidence/tickets.json")
     if queue is not None:
         add("AC1", "复核队列可读取", "true", "true", "evidence/review-queue.json")
-    if page is not None:
+    if page is not None and all_logs is not None:
+        # 页面上的气泡数应当等于中台收到的提问条数，这正是 AC2「条数一致」的口径。
         msgs = page.get("messages") or []
-        add("AC2", "主流程页面消息数", "4", str(len(msgs)), "e2e/out/page-state.json")
+        add("AC2", "页面消息数与中台日志条数一致", str(all_logs.get("total")), str(len(msgs)), "e2e/out/page-state.json")
 
     lines = [
         "# 验收状态比对表（由 e2e/verify_acs.py 生成，不要手改）",

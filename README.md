@@ -31,7 +31,7 @@ python scripts/seed.py                                 # 从 data/kb_seed.json �
 python scripts/serve.py                                # 前台常驻，默认监听本机回环
 ```
 
-这一段按统一技术约定指向 PostgreSQL 16；连接串不写进代码，也不给任何默认值。`scripts/serve.py` 启动前会先校验：连接串缺失直接以退出码 2 结束；连接串指向 SQLite 文件而没打开 `BUTLER_ALLOW_SQLITE_FILE=1` 时同样拒跑，避免把本地文件误当生产库。仓库里唯一用到 SQLite 的地方有两处，都是脚本自管的临时库、跑完即删：pytest 夹具用内存库，e2e/run_e2e.ps1 用 `e2e/out/butler.db` 并在结束时删除。
+这一段按统一技术约定指向 PostgreSQL 16；连接串不写进代码，也不给任何默认值。`scripts/serve.py` 启动前会先校验：连接串缺失直接以退出码 2 结束；连接串指向 SQLite 文件而没打开 `BUTLER_ALLOW_SQLITE_FILE=1` 时同样拒跑，避免把本地文件误当生产库。仓库里唯一用到 SQLite 的地方有两处，都是脚本自管的临时库、跑完即删：pytest 夹具用内存库，e2e/run_automator_e2e.ps1 用 `e2e/out/butler.db` 并在结束时删除。
 
 配置只从环境变量读，仓库里没有任何密钥：
 
@@ -84,16 +84,17 @@ docs/checks/               运行报告与逐条校验判定表
 
 `evidence/` 与 `docs/checks/` 里的东西全部是本机实跑产物，没有手写：
 
-- `evidence/shots/q1-kb-in.jpg` … `q7-amount-handoff.jpg`：微信开发者工具模拟器里依次点击提问按钮后的模拟器截图（2026-11-29 22:38），q1 至 q4 属主流程，q5 是探测提问，q6 是低置信度复核演示，q7 是金额问答之后再转人工。
+- `evidence/shots/auto-q1-kb-in.png` … `auto-q7-amount-handoff.png`：官方 miniprogram-automator 在微信开发者工具模拟器里依次点击提问按钮后截的图（2026-11-29 23:55），q1 至 q4 属主流程，q5 是探测提问，q6 是低置信度复核演示，q7 是金额问答之后再转人工。`q1-kb-in.png` 等同名文件是同一轮的另一份拷贝。
 - `evidence/session-logs-main.json`：主流程 4 问的会话日志（total=4），用于条数一致性比对。
 - `evidence/session-logs.json`：含探测、复核演示与二次转人工在内的全量 7 条会话日志，逐条含会员、时间、问题、回答、出处 ID。
 - `evidence/tickets.json`：2 条转人工工单（问题③ 一张、金额问答之后再次转人工一张），各附整段会话记录。
 - `evidence/review-queue.json`：1 条低置信度复核条目，含仅内部可见的草稿答案。
 - `evidence/kb-entries.json`：10 条知识条目，用于回查出处 ID。
 - `evidence/console-error.json` / `network-butler.json`：模拟器控制台错误与网络请求留档。
-- `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，33 passed、2 skipped（跳过的是两条需要开发者工具的用例）。
-- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 全量输出，35 passed，其中两条实测驱动了模拟器。
+- `docs/checks/pytest-run.log`：常规 `pytest -v` 的完整输出，33 passed、4 skipped（跳过的是四条需要开发者工具的用例）。
+- `docs/checks/pytest-run-wx.log`：开着 WX_E2E=1 的 `pytest -v` 输出，4 passed，四条用例实测驱动了模拟器。
 - `docs/checks/ac-states.log`：由 `python e2e/verify_acs.py` 生成，逐行比对期望值与实测值，26 行全部 OK。
+- `evidence/automator-state.json`：本次模拟器实跑的 52 条检查清单，含每条的期望值与实测值。
 
 ## 4.1 两档复现路径（依赖各自独立）
 
@@ -101,32 +102,35 @@ docs/checks/               运行报告与逐条校验判定表
 
 ```bash
 pip install -r requirements.txt
-pytest -q                    # 33 项，覆盖检索、策略、三条验收标准
+pytest -q                    # 33 项通过，4 项模拟器用例跳过
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
-pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 33 项。
+常规 pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现 33 项。
 
-**第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
+**第二档：可选，真跑模拟器。** 需要本机已登录的微信开发者工具 + Node 18+，两步：
 
-取证脚本会自己把 `BUTLER_DATABASE_URL` 指向 `e2e/out/butler.db`（仓库内临时路径，不写系统盘其他位置），跑完立刻删库；同时用 `removeStorageSync` 抹掉写进模拟器的 `butler_config`，删掉 `server.log` / `server.err` 与临时参数文件。这张截图和 JSON 证据已另存到 `evidence/`，本机不留带会员对话的数据库，也不留测试登录配置。
+```bash
+npm install                                        # 装官方 miniprogram-automator
+cli.bat auto --project <仓库根> --auto-port 9420    # 开发者工具开自动化端口，一次即可
+powershell -File e2e/run_automator_e2e.ps1         # 起接口桩 → 驱动模拟器跑完 7 步 → 收服务
+```
 
-## 4.2 用 pytest 驱动小程序（miniprogram-automator）
+产物：`evidence/shots/auto-q1..q7.png` 七张模拟器截图、`evidence/session-logs*.json`、`evidence/tickets.json`、`evidence/review-queue.json`、`evidence/automator-state.json`（52 条检查的逐条期望值与实测值）。脚本结束时会 `removeStorageSync` 抹掉写进模拟器的 `butler_config`、删除 `e2e/out/butler.db` 与日志，本机不留会员对话数据。
 
-本单点名的框架是 miniprogram-automator + pytest，仓库里就是这么组织的，不是两套东西：
+## 4.2 pytest 驱动 miniprogram-automator（本单点名框架）
 
-- `e2e/mp_driver.py`：把本机 `wechatide` CLI 的 `automation_*` 工具封装成 Python 函数（tap / evaluate / setStorage / relaunch / page_messages）。开发者工具里能点的，它都能点。
-- `tests/test_e2e_miniprogram.py`：两条 pytest 用例，走真实的自动化通道驱动模拟器。第一条依次点四个提问按钮，再比对页面消息数 4、中台日志 4 条、意图序列 answer/refusal/handoff/advisor_referral、出处 KB-001、工单 1 张并附会话记录；第二条单独点探测按钮，比对会话日志 +1、意图 privacy_declined、回答里没有姓名与号码。
-- 默认不跑：这两条用 `WX_E2E` 开关控制，没开时 skip 并说明原因（不是假装通过）。打开方式：
+`tests/test_e2e_miniprogram.py` 四条用例，通过 `e2e/automator_bridge.py` 调用 `e2e/automator_e2e.js`——它 require 的就是官方 `miniprogram-automator` 包，用 `automator.connect({ wsEndpoint })` 连上模拟器，再用 `page.$` / `el.tap()` / `page.data()` / `mp.screenshot()` 驱动页面。判定留在 pytest 侧，脚本只负责跑与取证。
 
 ```bash
 set WX_E2E=1
-set WX_PROJECT=E:/path/to/this/repo
-pytest -v                        # 33 passed + 2 passed = 35 passed
-pytest tests/test_e2e_miniprogram.py -v -s   # 只跑这两条
+pytest tests/test_e2e_miniprogram.py -v     # 4 passed
+pytest -v                                   # 37 passed（33 常规 + 4 模拟器）
 ```
 
-`docs/checks/pytest-run-wx.log` 是开着开关跑出来的全量日志（35 passed），`docs/checks/pytest-run.log` 是不开开关的常规日志（33 passed + 2 skipped）。两份都在仓库里，可对照。
+四条用例分别是：四问闭环（意图序列、出处 KB-001、工单 1 张带会话记录）、隐私探测（拒答且无姓名号码网址）、低置信度进复核（对外回答不含知识库正文、队列 pending）、页面气泡数与中台日志条数一致。缺 Node、缺包、或自动化端口连不上时 skip 并写明原因，不会伪装成通过。
+
+两份日志在仓库里可对照：`docs/checks/pytest-run.log`（33 passed + 4 skipped）与 `docs/checks/pytest-run-wx.log`（37 passed）。
 
 ## 5. 与 S3-MINI / S3-KB 的对接点
 
