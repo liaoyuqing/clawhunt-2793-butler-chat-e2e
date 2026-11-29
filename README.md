@@ -11,7 +11,7 @@
 ```bash
 pip install -r requirements.txt
 
-pytest -q                    # 32 项用例；夹具自己设连接串，无需外部数据库
+pytest -q                    # 33 项用例；夹具自己设连接串，无需外部数据库
 python e2e/verify_acs.py     # 只读 evidence/ 的 JSON 现算 docs/checks/ac-states.log，不连库、不起服务
 ```
 
@@ -59,7 +59,7 @@ data/kb_seed.json          10 条虚构知识条目
 miniprogram/               微信原生 + TypeScript 小程序
   pages/butler/chat        提问页（气泡、出处卡片、工单提示、复核提示）
   pages/kb/detail          知识点详情（出处的跳转目标）
-tests/                     pytest 用例（32 项）
+tests/                     pytest 用例（33 项）
 e2e/                       微信开发者工具自动化取证脚本
 evidence/                  真实跑出来的截图与中台 JSON
 docs/checks/               运行报告与逐条校验判定表
@@ -103,7 +103,7 @@ pytest -q                    # 33 项，覆盖检索、策略、三条验收标�
 python e2e/verify_acs.py     # 基于已有 evidence JSON 现算 docs/checks/ac-states.log
 ```
 
-pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 32 项。
+pytest 全程通过 FastAPI TestClient 与内存 SQLite（夹具内 `sqlite+pysqlite:///:memory:`）驱动，不落任何文件、不触碰小程序、不联网，因此在没有微信开发者工具的环境里同样可以复现全部 33 项。
 
 **第二档：可选，只在需要重跑截图与中台取证时用。** `powershell -File e2e/run_e2e.ps1` 会自己起服务、驱动微信开发者工具模拟器、截图、抓中台数据、关服务。这一档额外依赖本机已安装并登录的微信开发者工具（`wechatide` CLI）、Node 18+ 与其内置的 miniprogram-automator 自动化通道；这些都不在 requirements.txt 里，属于可选的取证工具链，第一档不受影响。
 
