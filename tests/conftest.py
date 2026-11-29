@@ -9,7 +9,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-os.environ.setdefault("BUTLER_DATABASE_URL", "sqlite+pysqlite:///:memory:")
+# 夹具自己注入测试用连接串，不依赖外部环境，也不读服务进程的任何配置来源。
+# 这里是测试进程内的内存库（用例结束即消失），不是服务默认值。
+os.environ["BUTLER_DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
 os.environ.setdefault("BUTLER_CONFIDENCE_HIGH", "0.55")
 os.environ.setdefault("BUTLER_CONFIDENCE_LOW", "0.30")
 
